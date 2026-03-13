@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Profile placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1db954" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="200" fill="url(#bg)" />
+  <circle cx="200" cy="150" r="72" fill="rgba(255,255,255,0.22)" />
+  <path d="M105 325c18-55 58-87 95-87s77 32 95 87" fill="rgba(255,255,255,0.22)" />
+  <text x="200" y="372" text-anchor="middle" font-size="44" font-family="Inter, Arial, sans-serif" font-weight="700" fill="white">SY</text>
+</svg>
