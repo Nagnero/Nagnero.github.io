@@ -87,12 +87,14 @@
                     </span>
                     <span>Projects</span>
                 </a>
+                <!--
                 <a class="menu__item" href="cv.html">
                     <span class="menu__icon">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm6 1.5V9h4.5zM8 13v2h8v-2zm0 4v2h6v-2z"/></svg>
                     </span>
                     <span>CV / Resume</span>
                 </a>
+                -->
             </nav>
 
             <div class="sidebar__footer">
@@ -107,106 +109,152 @@
             <header class="workspace__hero fade-up">
                 <div>
                     <p class="eyebrow">Projects</p>
-                    <h2>Selected builds across AI, agents, and systems.</h2>
-                    <p class="hero-text">
-                        These projects currently define the portfolio most clearly.
-                    </p>
                 </div>
             </header>
 
             <div class="content-stack">
                 <article class="panel fade-up">
                     <div class="panel-header">
-                        <h3>Explainable Stock Analysis GUI</h3>
-                    </div>
-                    <div class="panel-body">
-                        <p>
-                            PyQt5 desktop application for stock analysis that combines prediction charts,
-                            explanation results, and visual widgets in one interface.
-                        </p>
-                        <ul class="bullet-list">
-                            <li>Integrated prediction views, LIME explanations, SHAP outputs, and chart widgets</li>
-                            <li>Built with PyQt5, scikit-learn, pandas, SHAP, LIME, and financial data pipelines</li>
-                            <li>Focused on inspectability rather than only final prediction output</li>
-                        </ul>
-                        <div class="chip-row">
-                            <span>Python</span>
-                            <span>PyQt5</span>
-                            <span>LIME</span>
-                            <span>SHAP</span>
-                            <span>scikit-learn</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="panel fade-up">
-                    <div class="panel-header">
+                        <p class="project-summary-meta">Featured Project</p>
                         <h3>Video-Audio Multimodal Infant Cry Detection for Smart Baby Bed</h3>
+                        <p class="project-meta">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h3zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1zm-3-4V4H15v2H9V4H7v2H4v2h16V6z"/></svg>
+                            <span>Industry Collaboration | Mar 2025 - Nov 2025</span>
+                        </p>
                     </div>
                     <div class="panel-body">
-                        <p>
-                            Graduation project on an audio-video multimodal cry detection system for a smart baby bed,
-                            built to make infant-state detection more reliable in real environments.
-                        </p>
-                        <ul class="bullet-list">
-                            <li>Combined infant facial and body-motion cues from video with audio features to reduce false alarms common in audio-only detection</li>
-                            <li>Used a pretrained ViT-based video encoder with an audio feature pipeline for cry versus non-cry binary classification</li>
-                            <li>Contributed as a collaborating team member on multimodal data handling, model integration, and evaluation in noisy conditions</li>
-                        </ul>
-                        <div class="chip-row">
+                        <div class="chip-row project-chip-row">
+                            <span class="project-chip project-chip--accent">Graduation Project</span>
                             <span>Python</span>
                             <span>JAX</span>
                             <span>Multimodal</span>
                             <span>ViT</span>
                             <span>Audio-Visual</span>
                         </div>
+
+                        <div class="project-detail-stack">
+                            <section class="project-section">
+                                <h4>Overview</h4>
+                                <p>
+                                    Developed an audio-visual multimodal cry detection model for a smart infant bed
+                                    system designed to automatically respond to infant states such as crying and
+                                    related environmental changes.
+                                </p>
+                                <p>
+                                    The project addressed the limitation of audio-only cry detection systems, which
+                                    are highly sensitive to environmental noise and often produce false alarms. To
+                                    improve robustness, a multimodal architecture was designed by combining a
+                                    pretrained Vision Transformer (ViT)-based video encoder with an audio feature
+                                    extraction model.
+                                </p>
+                            </section>
+
+                            <section class="project-section">
+                                <h4>Result</h4>
+                                <p>
+                                    By leveraging both facial expressions and body movements from video alongside
+                                    acoustic features from crying sounds, the system performed binary classification
+                                    of infant crying versus non-crying states with improved reliability in real-world
+                                    environments.
+                                </p>
+                                <p>
+                                    The multimodal fusion approach significantly reduced false positives caused by
+                                    external noise compared to audio-only detection systems, enabling more stable
+                                    automated responses within a smart infant care setting.
+                                </p>
+                            </section>
+
+                            <section class="project-section">
+                                <h4>My Role</h4>
+                                <ul class="bullet-list">
+                                    <li>Preprocessed and synchronized video and audio training data to build a stable multimodal learning pipeline</li>
+                                    <li>Participated in model training for cry versus non-cry classification using multimodal inputs</li>
+                                    <li>Supported experiments comparing multimodal and audio-only settings to assess robustness in noisy environments</li>
+                                </ul>
+                            </section>
+                        </div>
+
+                        <a class="hero-button" href="https://www.emmahc.com/bebelucy" target="_blank" rel="noreferrer">Official Product Page</a>
                     </div>
                 </article>
 
-                <article class="panel fade-up">
+                <section class="panel fade-up">
                     <div class="panel-header">
-                        <h3>System Programming FTP Server</h3>
+                        <h3>Applied AI &amp; Agent Work</h3>
                     </div>
                     <div class="panel-body">
-                        <p>
-                            Coursework repository documenting staged FTP implementation in C.
-                        </p>
-                        <ul class="bullet-list">
-                            <li>Started with argument parsing and command conversion, then extended into TCP communication</li>
-                            <li>Added authentication, access control, signal handling, and fork-based client management</li>
-                            <li>Organized as progressive assignments rather than a single final binary</li>
-                        </ul>
-                        <div class="chip-row">
-                            <span>C</span>
-                            <span>POSIX</span>
-                            <span>TCP/IP</span>
-                            <span>Signals</span>
-                            <span>Process Control</span>
-                        </div>
-                    </div>
-                </article>
+                        <div class="split-grid project-summary-grid">
+                            <article class="info-card project-summary-card">
+                                <p class="project-summary-meta">Applied AI Project</p>
+                                <h4 class="project-summary-title">Explainable Stock Analysis GUI</h4>
+                                <p>
+                                    PyQt5 desktop application for stock analysis that combines prediction charts,
+                                    explanation results, and visual widgets in one interface.
+                                </p>
+                                <ul class="bullet-list">
+                                    <li>Integrated prediction views, LIME explanations, SHAP outputs, and chart widgets</li>
+                                    <li>Built with PyQt5, scikit-learn, pandas, SHAP, LIME, and financial data pipelines</li>
+                                    <li>Focused on inspectability rather than only final prediction output</li>
+                                </ul>
+                                <div class="chip-row">
+                                    <span>Python</span>
+                                    <span>PyQt5</span>
+                                    <span>LIME</span>
+                                    <span>SHAP</span>
+                                    <span>scikit-learn</span>
+                                </div>
+                            </article>
 
-                <article class="panel fade-up">
-                    <div class="panel-header">
-                        <h3>Multi-Agent Bill of Quantities Analysis</h3>
-                    </div>
-                    <div class="panel-body">
-                        <p>
-                            LangGraph-based multi-agent workflow for analyzing construction cost documents with natural-language queries.
-                        </p>
-                        <ul class="bullet-list">
-                            <li>Separated orchestration, processing, evaluation, and computation into graph nodes</li>
-                            <li>Handled both sub-process extraction and cost analysis paths</li>
-                            <li>Emphasized workflow structure and repeatable analysis over prompt-only chaining</li>
-                        </ul>
-                        <div class="chip-row">
-                            <span>Python</span>
-                            <span>LangGraph</span>
-                            <span>Multi-Agent</span>
-                            <span>Workflow</span>
+                            <article class="info-card project-summary-card">
+                                <p class="project-summary-meta">Research Internship | ETRI</p>
+                                <h4 class="project-summary-title">Multi-Agent Bill of Quantities Analysis</h4>
+                                <p>
+                                    LangGraph-based multi-agent workflow developed during an AI Research Internship
+                                    at ETRI for analyzing construction cost documents with natural-language queries.
+                                </p>
+                                <ul class="bullet-list">
+                                    <li>Built in a research setting focused on applying LLM workflows to real structured business documents</li>
+                                    <li>Separated orchestration, processing, evaluation, and computation into graph nodes</li>
+                                    <li>Handled both sub-process extraction and cost analysis paths</li>
+                                </ul>
+                                <div class="chip-row">
+                                    <span>Python</span>
+                                    <span>LangGraph</span>
+                                    <span>Multi-Agent</span>
+                                    <span>Workflow</span>
+                                    <span>ETRI</span>
+                                </div>
+                            </article>
                         </div>
                     </div>
-                </article>
+                </section>
+
+                <section class="panel fade-up">
+                    <div class="panel-header">
+                        <h3>Systems Coursework</h3>
+                    </div>
+                    <div class="panel-body">
+                        <article class="info-card project-summary-card">
+                            <p class="project-summary-meta">Systems Programming</p>
+                            <h4 class="project-summary-title">System Programming FTP Server</h4>
+                            <p>
+                                Coursework repository documenting staged FTP implementation in C.
+                            </p>
+                            <ul class="bullet-list">
+                                <li>Started with argument parsing and command conversion, then extended into TCP communication</li>
+                                <li>Added authentication, access control, signal handling, and fork-based client management</li>
+                                <li>Organized as progressive assignments rather than a single final binary</li>
+                            </ul>
+                            <div class="chip-row">
+                                <span>C</span>
+                                <span>POSIX</span>
+                                <span>TCP/IP</span>
+                                <span>Signals</span>
+                                <span>Process Control</span>
+                            </div>
+                        </article>
+                    </div>
+                </section>
             </div>
         </main>
     </div>
