@@ -10,252 +10,230 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="theme-light">
-    <div class="page-bg"></div>
-
-    <div class="portfolio-shell">
-        <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="false" aria-controls="sidebar">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar__profile">
-                <div class="avatar-frame">
-                    <img
-                        id="profileImage"
-                        src="assets/images/profile.jpg"
-                        data-fallback="assets/images/profile-placeholder.svg"
-                        alt="Sunwoo Yeon profile photo"
-                    >
-                </div>
-                <div class="sidebar__profile-copy">
-                    <h1>Sunwoo Yeon</h1>
-                    <p class="sidebar__headline">M.S. Student</p>
-                </div>
-                <div class="sidebar__meta" aria-label="Profile summary">
-                    <div class="sidebar__meta-item">
-                        <span class="sidebar__meta-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 2.27L18.74 9 12 12.73 5.26 9 12 5.27zM6 14v2.5C6 18.43 8.69 20 12 20s6-1.57 6-3.5V14l-6 3.27L6 14z"/></svg>
-                        </span>
-                        <span>Computer Engineering</span>
-                    </div>
-                    <div class="sidebar__meta-item">
-                        <span class="sidebar__meta-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 2 3 6v2h18V6l-9-4zm-7 8v8H3v2h18v-2h-2v-8h-2v8h-3v-8h-2v8H9v-8H7zm12 0v8H5v-8h12z"/></svg>
-                        </span>
-                        <span>Kwangwoon University</span>
-                    </div>
-                    <div class="sidebar__meta-item">
-                        <span class="sidebar__meta-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.04 6.02 11.88 6.28 12.17a1 1 0 0 0 1.44 0C12.98 20.88 19 14.04 19 9a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg>
-                        </span>
-                        <span>Seoul, South Korea</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sidebar__social">
-                <a href="https://github.com/Nagnero" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42a3.19 3.19 0 0 0-1.34-1.76c-1.1-.75.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.57 2.57 0 0 0 3.51 1 2.57 2.57 0 0 1 .77-1.61c-2.67-.3-5.47-1.34-5.47-5.95a4.66 4.66 0 0 1 1.24-3.23 4.32 4.32 0 0 1 .12-3.18s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23a4.32 4.32 0 0 1 .12 3.18 4.65 4.65 0 0 1 1.24 3.23c0 4.62-2.8 5.64-5.48 5.94a2.88 2.88 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/in/sunwoo-yeon/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.48 2.48 0 1 0 5 8.46 2.48 2.48 0 0 0 4.98 3.5zM3 9h4v12H3zm7 0h3.83v1.71h.05A4.2 4.2 0 0 1 17.66 8c4 0 4.74 2.63 4.74 6.05V21h-4v-6.16c0-1.47-.03-3.36-2.05-3.36s-2.36 1.6-2.36 3.25V21h-4z"/></svg>
-                </a>
-                <a href="https://bcml.kw.ac.kr/" target="_blank" rel="noreferrer" aria-label="Lab" title="Lab">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2l.01.01L10 10.59 4.69 19.8A1.5 1.5 0 0 0 6 22h12a1.5 1.5 0 0 0 1.3-2.2L14 10.59V4h.01V2zm2 8.53 4.29 7.47H7.71z"/></svg>
-                </a>
-            </div>
-
-            <nav class="menu" aria-label="Portfolio navigation">
-                <a class="menu__item" href="index.html">
-                    <span class="menu__icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>
-                    </span>
-                    <span>About Me</span>
-                </a>
-                <a class="menu__item" href="publications.html">
-                    <span class="menu__icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2V5a2 2 0 0 1 2-2zm0 4v2h10V7zm0 4v2h10v-2z"/></svg>
-                    </span>
-                    <span>Publications</span>
-                </a>
-                <a class="menu__item is-active" href="projects.html">
-                    <span class="menu__icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 16.7 4 12l4.7-4.7L10.1 8.7 6.8 12l3.3 3.3zm6.6 0-1.4-1.4 3.3-3.3-3.3-3.3 1.4-1.4L20 12zm-6.1 2.1L12 5h2l-2.8 13.8z"/></svg>
-                    </span>
-                    <span>Projects</span>
-                </a>
-                <!--
-                <a class="menu__item" href="cv.html">
-                    <span class="menu__icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm6 1.5V9h4.5zM8 13v2h8v-2zm0 4v2h6v-2z"/></svg>
-                    </span>
-                    <span>CV / Resume</span>
-                </a>
-                -->
+<body class="site-page page-projects">
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="site-brand" href="index.html">SUNWOO YEON</a>
+            <nav class="top-nav" aria-label="Primary navigation">
+                <a class="top-nav__link" href="index.html">About</a>
+                <a class="top-nav__link" href="publications.html">Publications</a>
+                <a class="top-nav__link is-active" href="projects.html">Projects</a>
             </nav>
+        </header>
 
-            <div class="sidebar__footer">
-                <button class="mode-toggle" id="themeToggle" type="button" aria-pressed="true">
-                    <span class="toggle-dot"></span>
-                    <span class="toggle-label">Dark Mode</span>
-                </button>
-            </div>
-        </aside>
-
-        <main class="workspace">
-            <header class="workspace__hero fade-up">
-                <div>
-                    <p class="eyebrow">Projects</p>
+        <main class="page">
+            <section class="page-intro">
+                <h1 class="page-title">Projects</h1>
+                <div class="filter-bar" data-filter-group data-target=".project-card">
+                    <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-button" type="button" data-filter="academic" aria-pressed="false">Academic</button>
+                    <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI</button>
                 </div>
-            </header>
+            </section>
 
-            <div class="content-stack">
-                <article class="panel fade-up">
-                    <div class="panel-header">
-                        <p class="project-summary-meta">Featured Project</p>
-                        <h3>Video-Audio Multimodal Infant Cry Detection for Smart Baby Bed</h3>
-                        <p class="project-meta">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h3zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1zm-3-4V4H15v2H9V4H7v2H4v2h16V6z"/></svg>
-                            <span>Industry Collaboration | Mar 2025 - Nov 2025</span>
-                        </p>
+            <section class="record-grid record-grid--projects">
+                <article class="record-card record-card--featured project-card" data-categories="ai">
+                    <p class="record-date">Jul 2025 - Aug 2025</p>
+                    <h2 class="record-title">Multi-Agent Bill of Quantities Analysis</h2>
+                    <p class="project-stackline">Python · LangGraph · Multi-Agent · Workflow</p>
+
+                    <div class="project-copy">
+                        <section class="project-copy-block">
+                            <h3>Overview</h3>
+                            <p>
+                                Developed a LangGraph-based multi-agent workflow during an AI Research
+                                Internship at ETRI for analyzing construction cost documents through
+                                natural-language queries.
+                            </p>
+                            <p>
+                                The system was built in a research context where LLM workflows had to operate
+                                on real structured business documents rather than simplified toy tasks.
+                            </p>
+                        </section>
+
+                        <section class="project-copy-block">
+                            <h3>Contribution</h3>
+                            <p>
+                                I worked on agent communication structure and workflow control logic so that
+                                the pipeline could coordinate orchestration, processing, evaluation, and
+                                computation steps in a connected graph.
+                            </p>
+                            <p>
+                                I also helped structure the workflow to support both sub-process extraction
+                                and cost analysis paths, making the system easier to extend to
+                                document-analysis tasks with multiple reasoning stages.
+                            </p>
+                        </section>
+
+                        <section class="project-copy-block">
+                            <h3>Outcome</h3>
+                            <p>
+                                The project demonstrated a practical multi-agent document analysis prototype
+                                that linked LLM-based reasoning with structured construction data and
+                                automation workflows.
+                            </p>
+                        </section>
                     </div>
-                    <div class="panel-body">
-                        <div class="chip-row project-chip-row">
-                            <span class="project-chip project-chip--accent">Graduation Project</span>
-                            <span>Python</span>
-                            <span>JAX</span>
-                            <span>Multimodal</span>
-                            <span>ViT</span>
-                            <span>Audio-Visual</span>
-                        </div>
 
-                        <div class="project-detail-stack">
-                            <section class="project-section">
-                                <h4>Overview</h4>
-                                <p>
-                                    Developed an audio-visual multimodal cry detection model for a smart infant bed
-                                    system designed to automatically respond to infant states such as crying and
-                                    related environmental changes.
-                                </p>
-                                <p>
-                                    The project addressed the limitation of audio-only cry detection systems, which
-                                    are highly sensitive to environmental noise and often produce false alarms. To
-                                    improve robustness, a multimodal architecture was designed by combining a
-                                    pretrained Vision Transformer (ViT)-based video encoder with an audio feature
-                                    extraction model.
-                                </p>
-                            </section>
-
-                            <section class="project-section">
-                                <h4>Result</h4>
-                                <p>
-                                    By leveraging both facial expressions and body movements from video alongside
-                                    acoustic features from crying sounds, the system performed binary classification
-                                    of infant crying versus non-crying states with improved reliability in real-world
-                                    environments.
-                                </p>
-                                <p>
-                                    The multimodal fusion approach significantly reduced false positives caused by
-                                    external noise compared to audio-only detection systems, enabling more stable
-                                    automated responses within a smart infant care setting.
-                                </p>
-                            </section>
-
-                            <section class="project-section">
-                                <h4>My Role</h4>
-                                <ul class="bullet-list">
-                                    <li>Preprocessed and synchronized video and audio training data to build a stable multimodal learning pipeline</li>
-                                    <li>Participated in model training for cry versus non-cry classification using multimodal inputs</li>
-                                    <li>Supported experiments comparing multimodal and audio-only settings to assess robustness in noisy environments</li>
-                                </ul>
-                            </section>
-                        </div>
-
-                        <a class="hero-button" href="https://www.emmahc.com/bebelucy" target="_blank" rel="noreferrer">Official Product Page</a>
+                    <div class="card-actions">
+                        <a class="icon-button" href="https://github.com/Nagnero/Multi-Agent_bill-of-quantities" target="_blank" rel="noreferrer" aria-label="View repository on GitHub" title="View repository on GitHub">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42a3.19 3.19 0 0 0-1.34-1.76c-1.1-.75.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.57 2.57 0 0 0 3.51 1 2.57 2.57 0 0 1 .77-1.61c-2.67-.3-5.47-1.34-5.47-5.95a4.66 4.66 0 0 1 1.24-3.23 4.32 4.32 0 0 1 .12-3.18s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23a4.32 4.32 0 0 1 .12 3.18 4.65 4.65 0 0 1 1.24 3.23c0 4.62-2.8 5.64-5.48 5.94a2.88 2.88 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+                        </a>
                     </div>
                 </article>
 
-                <section class="panel fade-up">
-                    <div class="panel-header">
-                        <h3>Applied AI &amp; Agent Work</h3>
-                    </div>
-                    <div class="panel-body">
-                        <div class="split-grid project-summary-grid">
-                            <article class="info-card project-summary-card">
-                                <p class="project-summary-meta">Applied AI Project</p>
-                                <h4 class="project-summary-title">Explainable Stock Analysis GUI</h4>
-                                <p>
-                                    PyQt5 desktop application for stock analysis that combines prediction charts,
-                                    explanation results, and visual widgets in one interface.
-                                </p>
-                                <ul class="bullet-list">
-                                    <li>Integrated prediction views, LIME explanations, SHAP outputs, and chart widgets</li>
-                                    <li>Built with PyQt5, scikit-learn, pandas, SHAP, LIME, and financial data pipelines</li>
-                                    <li>Focused on inspectability rather than only final prediction output</li>
-                                </ul>
-                                <div class="chip-row">
-                                    <span>Python</span>
-                                    <span>PyQt5</span>
-                                    <span>LIME</span>
-                                    <span>SHAP</span>
-                                    <span>scikit-learn</span>
-                                </div>
-                            </article>
+                <article class="record-card project-card" data-categories="academic ai">
+                    <p class="record-date">Mar 2025 - Nov 2025</p>
+                    <h2 class="record-title">Video-Audio Multimodal Infant Cry Detection for Smart Baby Bed</h2>
+                    <p class="project-stackline">Python · JAX · Multimodal · ViT · Audio-Visual</p>
 
-                            <article class="info-card project-summary-card">
-                                <p class="project-summary-meta">Research Internship | ETRI</p>
-                                <h4 class="project-summary-title">Multi-Agent Bill of Quantities Analysis</h4>
-                                <p>
-                                    LangGraph-based multi-agent workflow developed during an AI Research Internship
-                                    at ETRI for analyzing construction cost documents with natural-language queries.
-                                </p>
-                                <ul class="bullet-list">
-                                    <li>Built in a research setting focused on applying LLM workflows to real structured business documents</li>
-                                    <li>Separated orchestration, processing, evaluation, and computation into graph nodes</li>
-                                    <li>Handled both sub-process extraction and cost analysis paths</li>
-                                </ul>
-                                <div class="chip-row">
-                                    <span>Python</span>
-                                    <span>LangGraph</span>
-                                    <span>Multi-Agent</span>
-                                    <span>Workflow</span>
-                                    <span>ETRI</span>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="panel fade-up">
-                    <div class="panel-header">
-                        <h3>Systems Coursework</h3>
-                    </div>
-                    <div class="panel-body">
-                        <article class="info-card project-summary-card">
-                            <p class="project-summary-meta">Systems Programming</p>
-                            <h4 class="project-summary-title">System Programming FTP Server</h4>
+                    <div class="project-copy">
+                        <section class="project-copy-block">
+                            <h3>Overview</h3>
                             <p>
-                                Coursework repository documenting staged FTP implementation in C.
+                                Developed an audio-visual multimodal cry detection model for a smart infant
+                                bed system designed to respond automatically to infant states such as crying
+                                and related environmental changes.
                             </p>
-                            <ul class="bullet-list">
-                                <li>Started with argument parsing and command conversion, then extended into TCP communication</li>
-                                <li>Added authentication, access control, signal handling, and fork-based client management</li>
-                                <li>Organized as progressive assignments rather than a single final binary</li>
-                            </ul>
-                            <div class="chip-row">
-                                <span>C</span>
-                                <span>POSIX</span>
-                                <span>TCP/IP</span>
-                                <span>Signals</span>
-                                <span>Process Control</span>
-                            </div>
-                        </article>
+                            <p>
+                                The project focused on improving robustness beyond audio-only detection, which
+                                is easily affected by environmental noise and can lead to unstable false
+                                alarms in real care environments.
+                            </p>
+                        </section>
+
+                        <section class="project-copy-block">
+                            <h3>Contribution</h3>
+                            <p>
+                                I worked on preprocessing and synchronizing video and audio training data so
+                                the multimodal pipeline could be trained on aligned inputs rather than
+                                separate modalities.
+                            </p>
+                            <p>
+                                I also participated in model training for cry versus non-cry classification
+                                and supported comparison experiments between multimodal and audio-only
+                                settings to verify robustness under noisy conditions.
+                            </p>
+                        </section>
+
+                        <section class="project-copy-block">
+                            <h3>Outcome</h3>
+                            <p>
+                                The multimodal setting showed more stable detection performance than
+                                audio-only baselines and was better aligned with the smart infant care
+                                scenario targeted by the product. The related commercial device can be viewed
+                                on the <a class="inline-link" href="https://www.emmahc.com/bebelucy" target="_blank" rel="noreferrer">EMMA Healthcare product page</a>.
+                            </p>
+                        </section>
                     </div>
-                </section>
-            </div>
+
+                    <div class="card-actions">
+                        <a class="icon-button" href="https://github.com/Nagnero?tab=repositories" target="_blank" rel="noreferrer" aria-label="View repositories on GitHub" title="View repositories on GitHub">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42a3.19 3.19 0 0 0-1.34-1.76c-1.1-.75.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.57 2.57 0 0 0 3.51 1 2.57 2.57 0 0 1 .77-1.61c-2.67-.3-5.47-1.34-5.47-5.95a4.66 4.66 0 0 1 1.24-3.23 4.32 4.32 0 0 1 .12-3.18s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23a4.32 4.32 0 0 1 .12 3.18 4.65 4.65 0 0 1 1.24 3.23c0 4.62-2.8 5.64-5.48 5.94a2.88 2.88 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="record-card project-card" data-categories="ai">
+                    <p class="record-date">Sep 2024 - Dec 2024</p>
+                    <h2 class="record-title">Explainable Stock Analysis GUI</h2>
+                    <p class="project-stackline">Python · PyQt5 · SHAP · LIME · scikit-learn</p>
+
+                    <div class="project-copy">
+                        <section class="project-copy-block">
+                            <h3>Overview</h3>
+                            <p>
+                                Built a PyQt5 desktop application for stock analysis that combines return
+                                prediction, chart-based visualization, and model explanation results in a
+                                single workflow.
+                            </p>
+                            <p>
+                                Instead of showing only a final prediction score, the project was designed to
+                                make the analysis process itself easier to inspect from a user-facing
+                                interface.
+                            </p>
+                        </section>
+
+                        <section class="project-copy-block">
+                            <h3>Contribution</h3>
+                            <p>
+                                I integrated prediction views, chart widgets, and explanation outputs into
+                                one GUI so that model behavior and output could be reviewed without moving
+                                across separate tools.
+                            </p>
+                            <p>
+                                I also connected LIME and SHAP-based interpretation results to the interface,
+                                making it possible to inspect which factors were influencing the model's
+                                prediction inside the application itself.
+                            </p>
+                        </section>
+
+                        <section class="project-copy-block">
+                            <h3>Outcome</h3>
+                            <p>
+                                The project became a more interpretable stock analysis workflow rather than a
+                                prediction-only demo, which made the application better suited for explaining
+                                model behavior alongside the final forecast.
+                            </p>
+                        </section>
+                    </div>
+
+                    <div class="card-actions">
+                        <a class="icon-button" href="https://github.com/Nagnero/2024_XAI" target="_blank" rel="noreferrer" aria-label="View repository on GitHub" title="View repository on GitHub">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42a3.19 3.19 0 0 0-1.34-1.76c-1.1-.75.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.57 2.57 0 0 0 3.51 1 2.57 2.57 0 0 1 .77-1.61c-2.67-.3-5.47-1.34-5.47-5.95a4.66 4.66 0 0 1 1.24-3.23 4.32 4.32 0 0 1 .12-3.18s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23a4.32 4.32 0 0 1 .12 3.18 4.65 4.65 0 0 1 1.24 3.23c0 4.62-2.8 5.64-5.48 5.94a2.88 2.88 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="record-card project-card" data-categories="academic">
+                    <p class="record-date">Mar 2024 - Jul 2024</p>
+                    <h2 class="record-title">System Programming FTP Server</h2>
+                    <p class="project-stackline">Linux · C · POSIX · TCP/IP · Signals · Process Control</p>
+
+                    <div class="project-copy">
+                        <section class="project-copy-block">
+                            <h3>Overview</h3>
+                            <p>
+                                Built a staged FTP server implementation in C as part of systems programming
+                                coursework, documenting the work as a repository of progressive assignments.
+                            </p>
+                            <p>
+                                The project focused on understanding how low-level server behavior is built
+                                up from network communication, process control, and command handling.
+                            </p>
+                        </section>
+
+                        <section class="project-copy-block">
+                            <h3>Contribution</h3>
+                            <p>
+                                I implemented the project step by step, starting with argument parsing and
+                                command conversion before extending the server to TCP communication,
+                                authentication, access control, and fork-based client management.
+                            </p>
+                            <p>
+                                I also handled signal processing and server-side control flow so the
+                                repository would reflect the full progression from basic command handling to
+                                multi-client operation.
+                            </p>
+                        </section>
+
+                        <section class="project-copy-block">
+                            <h3>Outcome</h3>
+                            <p>
+                                The final repository became a compact systems programming archive that shows
+                                practical work with sockets, processes, signals, and network server design in
+                                C.
+                            </p>
+                        </section>
+                    </div>
+
+                    <div class="card-actions">
+                        <a class="icon-button" href="https://github.com/Nagnero/2022202092_System_Programming" target="_blank" rel="noreferrer" aria-label="View repository on GitHub" title="View repository on GitHub">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42a3.19 3.19 0 0 0-1.34-1.76c-1.1-.75.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.57 2.57 0 0 0 3.51 1 2.57 2.57 0 0 1 .77-1.61c-2.67-.3-5.47-1.34-5.47-5.95a4.66 4.66 0 0 1 1.24-3.23 4.32 4.32 0 0 1 .12-3.18s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23a4.32 4.32 0 0 1 .12 3.18 4.65 4.65 0 0 1 1.24 3.23c0 4.62-2.8 5.64-5.48 5.94a2.88 2.88 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
+                        </a>
+                    </div>
+                </article>
+            </section>
         </main>
     </div>
 

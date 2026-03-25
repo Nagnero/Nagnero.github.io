@@ -1,48 +1,50 @@
-const themeToggle = document.getElementById("themeToggle");
-const profileImage = document.getElementById("profileImage");
-const sidebar = document.getElementById("sidebar");
-const sidebarToggle = document.getElementById("sidebarToggle");
+const profileImages = document.querySelectorAll("img[data-fallback]");
 
-if (profileImage) {
-    profileImage.addEventListener("error", () => {
-        const fallback = profileImage.dataset.fallback;
-        if (fallback && !profileImage.src.includes(fallback)) {
-            profileImage.src = fallback;
+profileImages.forEach((image) => {
+    image.addEventListener("error", () => {
+        const fallback = image.dataset.fallback;
+        if (fallback && !image.src.includes(fallback)) {
+            image.src = fallback;
         }
     });
-}
+});
 
-const storedTheme = localStorage.getItem("portfolio-theme");
-const initialTheme = storedTheme || "light";
-document.body.classList.toggle("theme-light", initialTheme === "light");
+const filterGroups = document.querySelectorAll("[data-filter-group]");
 
-const syncThemeLabel = () => {
-    if (!themeToggle) {
+filterGroups.forEach((group) => {
+    const buttons = Array.from(group.querySelectorAll("[data-filter]"));
+    const targetSelector = group.dataset.target;
+
+    if (!targetSelector || buttons.length === 0) {
         return;
     }
 
-    const isDark = !document.body.classList.contains("theme-light");
-    themeToggle.setAttribute("aria-pressed", String(isDark));
-    const label = themeToggle.querySelector(".toggle-label");
-    if (label) {
-        label.textContent = isDark ? "Dark Mode" : "Light Mode";
-    }
-};
+    const cards = Array.from(document.querySelectorAll(targetSelector));
 
-syncThemeLabel();
+    const applyFilter = (filterValue) => {
+        buttons.forEach((button) => {
+            const isActive = button.dataset.filter === filterValue;
+            button.classList.toggle("is-active", isActive);
+            button.setAttribute("aria-pressed", String(isActive));
+        });
 
-if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-        document.body.classList.toggle("theme-light");
-        const nextTheme = document.body.classList.contains("theme-light") ? "light" : "dark";
-        localStorage.setItem("portfolio-theme", nextTheme);
-        syncThemeLabel();
+        cards.forEach((card) => {
+            const categories = (card.dataset.categories || "")
+                .split(/\s+/)
+                .filter(Boolean);
+            const shouldShow = filterValue === "all" || categories.includes(filterValue);
+            card.hidden = !shouldShow;
+        });
+    };
+
+    const initialFilter =
+        buttons.find((button) => button.classList.contains("is-active"))?.dataset.filter || "all";
+
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+            applyFilter(button.dataset.filter || "all");
+        });
     });
-}
 
-if (sidebar && sidebarToggle) {
-    sidebarToggle.addEventListener("click", () => {
-        const isOpen = sidebar.classList.toggle("sidebar--open");
-        sidebarToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-}
+    applyFilter(initialFilter);
+});
