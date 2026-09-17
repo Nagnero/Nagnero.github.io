@@ -50,53 +50,78 @@
             <div class="content-stack">
                 <details class="panel project-accordion fade-up">
                     <summary class="project-accordion__summary">
+                        <span class="project-accordion__period">Jul 2026 - Sep 2026</span>
+                        <span class="project-accordion__headline">
+                            <span class="project-accordion__title">AlphaFinder: Disclosure Q&amp;A Agent</span>
+                            <span class="project-accordion__chevron" aria-hidden="true"></span>
+                        </span>
+                        <span class="project-accordion__summary-text">
+                            AI agent that answers natural-language questions over 4,204 corporate disclosure documents with source citations.
+                        </span>
+                        <span class="chip-row project-accordion__tags" aria-label="Project context">
+                            <span>Solo</span>
+                            <span>Mirae Asset Securities AI Festival</span>
+                        </span>
+                        <span class="chip-row project-accordion__chips" aria-label="Technologies">
+                            <span>Python</span>
+                            <span>HyperCLOVA X</span>
+                            <span>SQLite</span>
+                            <span>Naver Cloud</span>
+                        </span>
+                    </summary>
+                    <div class="project-accordion__body">
+                        <section class="project-section">
+                            <h4>My Role</h4>
+                            <ul class="bullet-list">
+                                <li>Parsed and loaded the full disclosure corpus into a single SQLite database</li>
+                                <li>Designed the agent so deterministic search and calculation tools handle facts, while the LLM only structures queries and writes answers</li>
+                                <li>Deployed and operated the evaluation API server on Naver Cloud Platform</li>
+                            </ul>
+                        </section>
+                        <section class="project-section">
+                            <h4>Results</h4>
+                            <ul class="bullet-list">
+                                <li>Passed all 65 questions in a self-built evaluation set within the 300-second response limit</li>
+                            </ul>
+                        </section>
+                    </div>
+                </details>
+
+                <details class="panel project-accordion fade-up">
+                    <summary class="project-accordion__summary">
                         <span class="project-accordion__period">Jul 2025 - Aug 2025</span>
                         <span class="project-accordion__headline">
                             <span class="project-accordion__title">Multi-Agent Bill of Quantities Analysis</span>
                             <span class="project-accordion__chevron" aria-hidden="true"></span>
                         </span>
                         <span class="project-accordion__summary-text">
-                            LangGraph-based multi-agent workflow for construction cost document analysis with natural-language queries.
+                            Added an LLM verification stage to a rule-based parser whose hierarchy classification broke on typos in construction cost documents.
+                        </span>
+                        <span class="chip-row project-accordion__tags" aria-label="Project context">
+                            <span>2 Members</span>
+                            <span>ETRI Research Internship</span>
                         </span>
                         <span class="chip-row project-accordion__chips" aria-label="Technologies">
                             <span>Python</span>
                             <span>LangGraph</span>
                             <span>Multi-Agent</span>
-                            <span>Workflow</span>
-                            <span>ETRI</span>
+                            <span>Local LLM</span>
                         </span>
                     </summary>
                     <div class="project-accordion__body">
                         <section class="project-section">
-                            <h4>Overview</h4>
-                            <p>
-                                Developed during an AI Research Internship at ETRI, this project focused on analyzing
-                                construction cost documents with natural-language queries through a LangGraph-based
-                                multi-agent workflow.
-                            </p>
-                            <p>
-                                The workflow was designed for real structured business documents rather than toy prompts,
-                                with different nodes handling orchestration, processing, evaluation, and computation.
-                            </p>
-                        </section>
-                        <section class="project-section">
-                            <h4>Contribution</h4>
+                            <h4>My Role</h4>
                             <ul class="bullet-list">
-                                <li>Built in a research setting focused on applying LLM workflows to real structured business documents</li>
-                                <li>Separated orchestration, processing, evaluation, and computation into graph nodes</li>
-                                <li>Handled both sub-process extraction and cost analysis paths</li>
+                                <li>Designed and implemented a four-agent workflow for intent analysis, candidate extraction, verification, and cost aggregation</li>
+                                <li>Filtered out hallucinated items by checking candidates against the source data</li>
+                                <li>Ran an open-source LLM (GPT-OSS-120B) on a local server to meet data security constraints</li>
                             </ul>
                         </section>
                         <section class="project-section">
-                            <h4>Outcome</h4>
-                            <p>
-                                The project established a practical multi-agent structure for document analysis tasks
-                                that go beyond one-shot prompting and require coordinated reasoning across multiple steps.
-                            </p>
-                            <p>
-                                It also demonstrated how LLM-based workflows can be applied to real enterprise-style
-                                data in a research internship setting.
-                            </p>
+                            <h4>Results</h4>
+                            <ul class="bullet-list">
+                                <li>Caught errors the rule-based parser missed on sample files, complementing the existing approach</li>
+                            </ul>
                         </section>
                         <a class="hero-button project-accordion__link" href="https://github.com/Nagnero/Multi-Agent_bill-of-quantities" target="_blank" rel="noreferrer">GitHub Repository</a>
                     </div>
@@ -110,11 +135,15 @@
                             <span class="project-accordion__chevron" aria-hidden="true"></span>
                         </span>
                         <span class="project-accordion__summary-text">
-                            Audio-visual multimodal cry detection model for a smart infant bed developed through industry collaboration.
+                            Industry-academia capstone that detects infant crying from both video and audio to reduce the false alarms of audio-only detection.
+                        </span>
+                        <span class="chip-row project-accordion__tags" aria-label="Project context">
+                            <span>4 Members</span>
+                            <span>Industry Collaboration</span>
+                            <span>Emma Healthcare</span>
                         </span>
                         <span class="chip-row project-accordion__chips" aria-label="Technologies">
                             <span>Python</span>
-                            <span>JAX</span>
                             <span>Multimodal</span>
                             <span>ViT</span>
                             <span>Audio-Visual</span>
@@ -122,41 +151,19 @@
                     </summary>
                     <div class="project-accordion__body">
                         <section class="project-section">
-                            <h4>Overview</h4>
-                            <p>
-                                Developed an audio-visual multimodal cry detection model for a smart infant bed
-                                system designed to automatically respond to infant states such as crying and
-                                related environmental changes.
-                            </p>
-                            <p>
-                                The project addressed the limitation of audio-only cry detection systems, which
-                                are highly sensitive to environmental noise and often produce false alarms. To
-                                improve robustness, a multimodal architecture was designed by combining a
-                                pretrained Vision Transformer (ViT)-based video encoder with an audio feature
-                                extraction model.
-                            </p>
-                        </section>
-                        <section class="project-section">
-                            <h4>Contribution</h4>
+                            <h4>My Role</h4>
                             <ul class="bullet-list">
-                                <li>Preprocessed and synchronized video and audio training data to build a stable multimodal learning pipeline</li>
-                                <li>Participated in model training for cry versus non-cry classification using multimodal inputs</li>
-                                <li>Supported experiments comparing multimodal and audio-only settings to assess robustness in noisy environments</li>
+                                <li>Preprocessed and synchronized video and audio training data</li>
+                                <li>Participated in training the multimodal cry vs. non-cry classifier</li>
+                                <li>Supported experiments comparing multimodal and audio-only settings in noisy environments</li>
                             </ul>
                         </section>
                         <section class="project-section">
-                            <h4>Outcome</h4>
-                            <p>
-                                By leveraging both facial expressions and body movements from video alongside
-                                acoustic features from crying sounds, the system performed binary classification
-                                of infant crying versus non-crying states with improved reliability in real-world
-                                environments.
-                            </p>
-                            <p>
-                                The multimodal fusion approach significantly reduced false positives caused by
-                                external noise compared to audio-only detection systems, enabling more stable
-                                automated responses within a smart infant care setting.
-                            </p>
+                            <h4>Results</h4>
+                            <ul class="bullet-list">
+                                <li>Reduced false positives caused by external noise compared to audio-only detection</li>
+                                <li>Applied to the BebeLucy smart baby bed and presented as a conference paper</li>
+                            </ul>
                         </section>
                         <a class="hero-button project-accordion__link" href="https://www.emmahc.com/bebelucy" target="_blank" rel="noreferrer">Official Product Page</a>
                     </div>
@@ -170,7 +177,11 @@
                             <span class="project-accordion__chevron" aria-hidden="true"></span>
                         </span>
                         <span class="project-accordion__summary-text">
-                            PyQt5 desktop application combining stock prediction, explanation results, and chart views in one interface.
+                            Desktop app that predicts stock returns from technical indicators and financial statements and explains each prediction.
+                        </span>
+                        <span class="chip-row project-accordion__tags" aria-label="Project context">
+                            <span>5 Members</span>
+                            <span>KW-VIP</span>
                         </span>
                         <span class="chip-row project-accordion__chips" aria-label="Technologies">
                             <span>Python</span>
@@ -182,35 +193,59 @@
                     </summary>
                     <div class="project-accordion__body">
                         <section class="project-section">
-                            <h4>Overview</h4>
-                            <p>
-                                Built a PyQt5 desktop application for stock analysis that combines prediction charts,
-                                explanation results, and visual widgets in a single workflow.
-                            </p>
-                            <p>
-                                The project focused on making model behavior easier to inspect, rather than only
-                                presenting final prediction outputs.
-                            </p>
-                        </section>
-                        <section class="project-section">
-                            <h4>Contribution</h4>
+                            <h4>My Role</h4>
                             <ul class="bullet-list">
                                 <li>Integrated prediction views, LIME explanations, SHAP outputs, and chart widgets</li>
-                                <li>Built with PyQt5, scikit-learn, pandas, SHAP, LIME, and financial data pipelines</li>
-                                <li>Focused on inspectability rather than only final prediction output</li>
+                                <li>Focused on making model behavior inspectable rather than only showing final predictions</li>
                             </ul>
                         </section>
                         <section class="project-section">
-                            <h4>Outcome</h4>
-                            <p>
-                                The result was an interface that made stock analysis outputs more explainable by
-                                presenting predictions together with explanation artifacts and supporting charts.
-                            </p>
-                            <p>
-                                It framed explainable AI as a usable software experience, not just a model-side experiment.
-                            </p>
+                            <h4>Results</h4>
+                            <ul class="bullet-list">
+                                <li>Delivered one interface that shows predictions together with explanations and charts for four stocks</li>
+                            </ul>
                         </section>
                         <a class="hero-button project-accordion__link" href="https://github.com/Nagnero/2024_XAI" target="_blank" rel="noreferrer">GitHub Repository</a>
+                    </div>
+                </details>
+
+                <details class="panel project-accordion fade-up">
+                    <summary class="project-accordion__summary">
+                        <span class="project-accordion__period">Jul 2024 - Dec 2024</span>
+                        <span class="project-accordion__headline">
+                            <span class="project-accordion__title">STOCKER: Explainable Stock Analysis Service</span>
+                            <span class="project-accordion__chevron" aria-hidden="true"></span>
+                        </span>
+                        <span class="project-accordion__summary-text">
+                            Stock analysis service that recommends ETFs and stocks matching each user's risk profile, built through the Hanium ICT mentoring program.
+                        </span>
+                        <span class="chip-row project-accordion__tags" aria-label="Project context">
+                            <span>5 Members</span>
+                            <span>Excellence Award</span>
+                        </span>
+                        <span class="chip-row project-accordion__chips" aria-label="Technologies">
+                            <span>Python</span>
+                            <span>LLM Agent</span>
+                            <span>SHAP</span>
+                            <span>Financial Data</span>
+                        </span>
+                    </summary>
+                    <div class="project-accordion__body">
+                        <section class="project-section">
+                            <h4>My Role</h4>
+                            <ul class="bullet-list">
+                                <li>Developed the AI agent, including price, trend, and volatility prediction and risk evaluation</li>
+                                <li>Visualized recommendation rationale with SHAP</li>
+                                <li>Built surge and plunge detection matched with related news</li>
+                                <li>Delivered the team's final demo presentation</li>
+                            </ul>
+                        </section>
+                        <section class="project-section">
+                            <h4>Results</h4>
+                            <ul class="bullet-list">
+                                <li>Excellence Award, Hana Financial Group Digital Power On (Dec 2024)</li>
+                            </ul>
+                        </section>
                     </div>
                 </details>
 
@@ -222,11 +257,15 @@
                             <span class="project-accordion__chevron" aria-hidden="true"></span>
                         </span>
                         <span class="project-accordion__summary-text">
-                            C-based FTP server coursework repository built incrementally across core system programming topics.
+                            FTP server in C, built incrementally across system programming assignments.
+                        </span>
+                        <span class="chip-row project-accordion__tags" aria-label="Project context">
+                            <span>Individual</span>
+                            <span>Course Project</span>
                         </span>
                         <span class="chip-row project-accordion__chips" aria-label="Technologies">
-                            <span>Linux</span>
                             <span>C</span>
+                            <span>Linux</span>
                             <span>POSIX</span>
                             <span>TCP/IP</span>
                             <span>Signals</span>
@@ -235,34 +274,17 @@
                     </summary>
                     <div class="project-accordion__body">
                         <section class="project-section">
-                            <h4>Overview</h4>
-                            <p>
-                                Coursework repository documenting staged FTP implementation in C across foundational
-                                system programming assignments.
-                            </p>
-                            <p>
-                                Rather than a single final deliverable, the project records how the server evolved as
-                                networking, process management, and access control features were added.
-                            </p>
-                        </section>
-                        <section class="project-section">
-                            <h4>Contribution</h4>
+                            <h4>My Role</h4>
                             <ul class="bullet-list">
-                                <li>Started with argument parsing and command conversion, then extended into TCP communication</li>
-                                <li>Added authentication, access control, signal handling, and fork-based client management</li>
-                                <li>Organized as progressive assignments rather than a single final binary</li>
+                                <li>Implemented command parsing and TCP client-server communication</li>
+                                <li>Added user authentication, access control, signal handling, and fork-based multi-client handling</li>
                             </ul>
                         </section>
                         <section class="project-section">
-                            <h4>Outcome</h4>
-                            <p>
-                                The repository shows a step-by-step implementation path from command handling to a
-                                more complete FTP server structure grounded in Linux and POSIX programming concepts.
-                            </p>
-                            <p>
-                                It highlights practical understanding of sockets, signals, process control, and staged
-                                system-level development.
-                            </p>
+                            <h4>Results</h4>
+                            <ul class="bullet-list">
+                                <li>Completed a working FTP server with authentication and file transfer on Linux</li>
+                            </ul>
                         </section>
                         <a class="hero-button project-accordion__link" href="https://github.com/Nagnero/2022202092_System_Programming" target="_blank" rel="noreferrer">GitHub Repository</a>
                     </div>
