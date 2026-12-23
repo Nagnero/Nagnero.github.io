@@ -14,11 +14,11 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sunwoo Yeon | Projects">
     <meta property="og:description" content="Selected software projects by Sunwoo Yeon.">
-    <meta property="og:image" content="assets/images/profile.jpg">
+    <meta property="og:image" content="https://nagnero.github.io/assets/images/profile.jpg">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Sunwoo Yeon | Projects">
     <meta name="twitter:description" content="Selected software projects by Sunwoo Yeon.">
-    <meta name="twitter:image" content="assets/images/profile.jpg">
+    <meta name="twitter:image" content="https://nagnero.github.io/assets/images/profile.jpg">
     <script>
         (function () {
             var stored = localStorage.getItem("portfolio-theme");
@@ -48,45 +48,6 @@
             </header>
 
             <div class="content-stack">
-                <details class="panel project-accordion fade-up">
-                    <summary class="project-accordion__summary">
-                        <span class="project-accordion__period">Jul 2026 - Sep 2026</span>
-                        <span class="project-accordion__headline">
-                            <span class="project-accordion__title">AlphaFinder: Disclosure Q&amp;A Agent</span>
-                            <span class="project-accordion__chevron" aria-hidden="true"></span>
-                        </span>
-                        <span class="project-accordion__summary-text">
-                            AI agent that answers natural-language questions over 4,204 corporate disclosure documents with source citations.
-                        </span>
-                        <span class="chip-row project-accordion__tags" aria-label="Project context">
-                            <span>Solo</span>
-                            <span>Mirae Asset Securities AI Festival</span>
-                        </span>
-                        <span class="chip-row project-accordion__chips" aria-label="Technologies">
-                            <span>Python</span>
-                            <span>HyperCLOVA X</span>
-                            <span>SQLite</span>
-                            <span>Naver Cloud</span>
-                        </span>
-                    </summary>
-                    <div class="project-accordion__body">
-                        <section class="project-section">
-                            <h4>My Role</h4>
-                            <ul class="bullet-list">
-                                <li>Parsed and loaded the full disclosure corpus into a single SQLite database</li>
-                                <li>Designed the agent so deterministic search and calculation tools handle facts, while the LLM only structures queries and writes answers</li>
-                                <li>Deployed and operated the evaluation API server on Naver Cloud Platform</li>
-                            </ul>
-                        </section>
-                        <section class="project-section">
-                            <h4>Results</h4>
-                            <ul class="bullet-list">
-                                <li>Passed all 65 questions in a self-built evaluation set within the 300-second response limit</li>
-                            </ul>
-                        </section>
-                    </div>
-                </details>
-
                 <details class="panel project-accordion fade-up">
                     <summary class="project-accordion__summary">
                         <span class="project-accordion__period">Jul 2025 - Aug 2025</span>
@@ -225,8 +186,9 @@
                         </span>
                         <span class="chip-row project-accordion__chips" aria-label="Technologies">
                             <span>Python</span>
-                            <span>LLM Agent</span>
-                            <span>SHAP</span>
+                            <span>DTW</span>
+                            <span>LLM</span>
+                            <span>Web Crawling</span>
                             <span>Financial Data</span>
                         </span>
                     </summary>
@@ -234,9 +196,8 @@
                         <section class="project-section">
                             <h4>My Role</h4>
                             <ul class="bullet-list">
-                                <li>Developed the AI agent, including price, trend, and volatility prediction and risk evaluation</li>
-                                <li>Visualized recommendation rationale with SHAP</li>
-                                <li>Built surge and plunge detection matched with related news</li>
+                                <li>Built a feature that finds price surge and plunge points and uses DTW to find stocks that moved similarly</li>
+                                <li>Crawled news on those stocks and summarized it with an LLM</li>
                                 <li>Delivered the team's final demo presentation</li>
                             </ul>
                         </section>

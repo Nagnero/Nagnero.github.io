@@ -41,6 +41,9 @@ const SIDEBAR_TEMPLATE = `
                 <a href="https://www.linkedin.com/in/sunwoo-yeon/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.48 2.48 0 1 0 5 8.46 2.48 2.48 0 0 0 4.98 3.5zM3 9h4v12H3zm7 0h3.83v1.71h.05A4.2 4.2 0 0 1 17.66 8c4 0 4.74 2.63 4.74 6.05V21h-4v-6.16c0-1.47-.03-3.36-2.05-3.36s-2.36 1.6-2.36 3.25V21h-4z"/></svg>
                 </a>
+                <a href="https://scholar.google.com/citations?user=vTkGUPUAAAAJ" target="_blank" rel="noreferrer" aria-label="Google Scholar" title="Google Scholar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+                </a>
                 <a href="https://bcml.kw.ac.kr/" target="_blank" rel="noreferrer" aria-label="Lab" title="Lab">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2l.01.01L10 10.59 4.69 19.8A1.5 1.5 0 0 0 6 22h12a1.5 1.5 0 0 0 1.3-2.2L14 10.59V4h.01V2zm2 8.53 4.29 7.47H7.71z"/></svg>
                 </a>
