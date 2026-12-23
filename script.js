@@ -1,144 +1,175 @@
-const SIDEBAR_TEMPLATE = `
-            <div class="sidebar__profile">
-                <div class="avatar-frame">
-                    <img
-                        id="profileImage"
-                        src="assets/images/profile.jpg"
-                        data-fallback="assets/images/profile-placeholder.svg"
-                        alt="Sunwoo Yeon profile photo"
-                    >
-                </div>
-                <div class="sidebar__profile-copy">
-                    <h1>Sunwoo Yeon</h1>
-                    <p class="sidebar__headline">M.S. Student</p>
-                </div>
-                <div class="sidebar__meta" aria-label="Profile summary">
-                    <div class="sidebar__meta-item">
-                        <span class="sidebar__meta-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 2.27L18.74 9 12 12.73 5.26 9 12 5.27zM6 14v2.5C6 18.43 8.69 20 12 20s6-1.57 6-3.5V14l-6 3.27L6 14z"/></svg>
-                        </span>
-                        <span>Computer Engineering</span>
-                    </div>
-                    <div class="sidebar__meta-item">
-                        <span class="sidebar__meta-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 2 3 6v2h18V6l-9-4zm-7 8v8H3v2h18v-2h-2v-8h-2v8h-3v-8h-2v8H9v-8H7zm12 0v8H5v-8h12z"/></svg>
-                        </span>
-                        <span>Kwangwoon University</span>
-                    </div>
-                    <div class="sidebar__meta-item">
-                        <span class="sidebar__meta-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.04 6.02 11.88 6.28 12.17a1 1 0 0 0 1.44 0C12.98 20.88 19 14.04 19 9a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg>
-                        </span>
-                        <span>Seoul, South Korea</span>
-                    </div>
-                </div>
-            </div>
+(function () {
+  "use strict";
 
-            <div class="sidebar__social">
-                <a href="https://github.com/Nagnero" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42a3.19 3.19 0 0 0-1.34-1.76c-1.1-.75.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.57 2.57 0 0 0 3.51 1 2.57 2.57 0 0 1 .77-1.61c-2.67-.3-5.47-1.34-5.47-5.95a4.66 4.66 0 0 1 1.24-3.23 4.32 4.32 0 0 1 .12-3.18s1-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23a4.32 4.32 0 0 1 .12 3.18 4.65 4.65 0 0 1 1.24 3.23c0 4.62-2.8 5.64-5.48 5.94a2.88 2.88 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5z"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/in/sunwoo-yeon/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5A2.48 2.48 0 1 0 5 8.46 2.48 2.48 0 0 0 4.98 3.5zM3 9h4v12H3zm7 0h3.83v1.71h.05A4.2 4.2 0 0 1 17.66 8c4 0 4.74 2.63 4.74 6.05V21h-4v-6.16c0-1.47-.03-3.36-2.05-3.36s-2.36 1.6-2.36 3.25V21h-4z"/></svg>
-                </a>
-                <a href="https://scholar.google.com/citations?user=vTkGUPUAAAAJ" target="_blank" rel="noreferrer" aria-label="Google Scholar" title="Google Scholar">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
-                </a>
-                <a href="https://bcml.kw.ac.kr/" target="_blank" rel="noreferrer" aria-label="Lab" title="Lab">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2l.01.01L10 10.59 4.69 19.8A1.5 1.5 0 0 0 6 22h12a1.5 1.5 0 0 0 1.3-2.2L14 10.59V4h.01V2zm2 8.53 4.29 7.47H7.71z"/></svg>
-                </a>
-                <a href="mailto:davidyeon123@naver.com" aria-label="Email" title="davidyeon123@naver.com">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V6H4zm16 2.75-7.47 4.67a1 1 0 0 1-1.06 0L4 8.75V18h16V8.75z"/></svg>
-                </a>
-            </div>
+  var root = document.documentElement;
+  var titles = { en: document.title, ko: root.getAttribute("data-title-ko") || document.title };
 
-            <nav class="menu" aria-label="Portfolio navigation">
-                <a class="menu__item" data-nav="about" href="about.html">
-                    <span class="menu__icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>
-                    </span>
-                    <span>About Me</span>
-                </a>
-                <a class="menu__item" data-nav="publications" href="publications.html">
-                    <span class="menu__icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2V5a2 2 0 0 1 2-2zm0 4v2h10V7zm0 4v2h10v-2z"/></svg>
-                    </span>
-                    <span>Publications</span>
-                </a>
-                <a class="menu__item" data-nav="projects" href="projects.html">
-                    <span class="menu__icon">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 16.7 4 12l4.7-4.7L10.1 8.7 6.8 12l3.3 3.3zm6.6 0-1.4-1.4 3.3-3.3-3.3-3.3 1.4-1.4L20 12zm-6.1 2.1L12 5h2l-2.8 13.8z"/></svg>
-                    </span>
-                    <span>Projects</span>
-                </a>
-            </nav>
+  function save(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* storage blocked: choice lasts for this page only */ }
+  }
+  function pair(en, ko) {
+    return '<span class="i18n"><span lang="en">' + en + '</span><span lang="ko">' + ko + "</span></span>";
+  }
 
-            <div class="sidebar__footer">
-                <button class="mode-toggle" id="themeToggle" type="button" aria-pressed="true">
-                    <span class="toggle-dot"></span>
-                    <span class="toggle-label">Dark Mode</span>
-                </button>
-            </div>
-`;
+  /* ---- Header and footer ---- */
+  var NAV = [
+    ["about", "about.html", "About", "소개"],
+    ["publications", "publications.html", "Publications", "논문"],
+    ["projects", "projects.html", "Projects", "프로젝트"]
+  ];
+  var CONTACT = [
+    ["https://github.com/Nagnero", "GitHub"],
+    ["https://www.linkedin.com/in/sunwoo-yeon/", "LinkedIn"],
+    ["https://scholar.google.com/citations?user=vTkGUPUAAAAJ", "Google Scholar"],
+    ["https://bcml.kw.ac.kr/", pair("Lab", "연구실")],
+    ["mailto:davidyeon123@naver.com", pair("Email", "이메일")]
+  ];
 
-function renderSidebar() {
-    const host = document.getElementById("sidebar");
-    if (!host) return;
-    host.innerHTML = SIDEBAR_TEMPLATE;
-    const activePage = document.body.dataset.page;
-    if (activePage) {
-        const link = host.querySelector(`[data-nav="${activePage}"]`);
-        if (link) link.classList.add("is-active");
-    }
-}
+  var header = document.getElementById("site-header");
+  if (header) {
+    header.innerHTML =
+      '<div class="wrap">' +
+        '<a class="brand" href="about.html">' + pair("Sunwoo Yeon", "연선우") + "</a>" +
+        '<nav class="links">' +
+          NAV.map(function (n) {
+            var current = n[0] === document.body.getAttribute("data-page") ? ' aria-current="page"' : "";
+            return '<a href="' + n[1] + '"' + current + ">" + pair(n[2], n[3]) + "</a>";
+          }).join("") +
+        "</nav>" +
+        '<div class="tools" data-stable>' +
+          '<div class="seg" role="group">' +
+            '<button type="button" data-set="en" lang="en">English</button>' +
+            '<button type="button" data-set="ko" lang="ko">한국어</button>' +
+          "</div>" +
+          '<button class="icon-btn" type="button">' +
+            '<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>' +
+            '<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' +
+          "</button>" +
+        "</div>" +
+      "</div>";
+  }
 
-renderSidebar();
+  var footer = document.getElementById("site-footer");
+  if (footer) {
+    var year = new Date().getFullYear();
+    footer.innerHTML =
+      '<div class="wrap">' +
+        '<nav class="foot-links">' +
+          CONTACT.map(function (c) {
+            var external = c[0].indexOf("http") === 0 ? ' target="_blank" rel="noreferrer"' : "";
+            return '<a href="' + c[0] + '"' + external + ">" + c[1] + "</a>";
+          }).join("") +
+        "</nav>" +
+        '<p class="copy i18n"><span lang="en">© ' + year + ' Sunwoo Yeon</span><span lang="ko">© ' + year + " 연선우</span></p>" +
+      "</div>";
+  }
 
-const themeToggle = document.getElementById("themeToggle");
-const profileImage = document.getElementById("profileImage");
-const sidebar = document.getElementById("sidebar");
-const sidebarToggle = document.getElementById("sidebarToggle");
+  /* ---- State shown in labels and ARIA ---- */
+  var langButtons = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
+  var themeButton = document.querySelector(".icon-btn");
 
-if (profileImage) {
-    profileImage.addEventListener("error", () => {
-        const fallback = profileImage.dataset.fallback;
-        if (fallback && !profileImage.src.includes(fallback)) {
-            profileImage.src = fallback;
-        }
+  function label(selector, text) {
+    var el = document.querySelector(selector);
+    if (el) el.setAttribute("aria-label", text);
+  }
+  function sync() {
+    var ko = root.getAttribute("data-lang") === "ko";
+    var dark = root.getAttribute("data-theme") === "dark";
+    document.title = ko ? titles.ko : titles.en;
+    langButtons.forEach(function (b) {
+      b.setAttribute("aria-pressed", String((b.getAttribute("data-set") === "ko") === ko));
     });
-}
+    label(".links", ko ? "주 메뉴" : "Main");
+    label(".seg", ko ? "언어" : "Language");
+    label(".foot-links", ko ? "연락처" : "Contact");
+    label(".icon-btn", ko
+      ? (dark ? "라이트 모드로 전환" : "다크 모드로 전환")
+      : (dark ? "Switch to light mode" : "Switch to dark mode"));
+  }
 
-const storedTheme = localStorage.getItem("portfolio-theme");
-const initialTheme = storedTheme || "light";
-document.documentElement.classList.toggle("theme-light", initialTheme === "light");
+  /* A choice made on the page replaces ?lang= / ?theme= in the address, so a reload keeps it. */
+  function dropParam(name) {
+    try {
+      var url = new URL(location.href);
+      if (!url.searchParams.has(name)) return;
+      url.searchParams.delete(name);
+      history.replaceState(history.state, "", url.href);
+    } catch (e) { /* not allowed on some file:// setups */ }
+  }
 
-const syncThemeLabel = () => {
-    if (!themeToggle) {
-        return;
-    }
+  /* ---- Language switch ----
+     The two languages differ in height, so the block at the top of the view is pinned:
+     remember where it is, swap, scroll by however far it moved. */
+  var BLOCKS = "h1, h2, h3, h4, p, li, .chips, .btns, .photo, .tile";
 
-    const isDark = !document.documentElement.classList.contains("theme-light");
-    themeToggle.setAttribute("aria-pressed", String(isDark));
-    const label = themeToggle.querySelector(".toggle-label");
-    if (label) {
-        label.textContent = isDark ? "Light Mode" : "Dark Mode";
-    }
-};
-
-syncThemeLabel();
-
-if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-        document.documentElement.classList.toggle("theme-light");
-        const nextTheme = document.documentElement.classList.contains("theme-light") ? "light" : "dark";
-        localStorage.setItem("portfolio-theme", nextTheme);
-        syncThemeLabel();
+  /* The same block in the other language: same position inside the paired [lang] element. */
+  function counterpart(el, lang) {
+    var own = el.closest("[lang]");
+    if (own === root) return el;
+    var pair = own.parentElement;
+    var other = pair.querySelector(':scope > [lang="' + lang + '"]');
+    if (!other) return pair;
+    var i = Array.prototype.indexOf.call(own.querySelectorAll(BLOCKS), el);
+    return i < 0 ? other : other.querySelectorAll(BLOCKS)[i] || other;
+  }
+  function findAnchor() {
+    if (window.scrollY <= 0) return null;
+    var line = header ? header.getBoundingClientRect().bottom : 0;
+    /* In the two-column hero the text is centred against the photo and the rest stays still. */
+    var skip = window.matchMedia("(min-width: 901px)").matches ? ".hero-grid *" : null;
+    var below = null, above = null;
+    document.querySelector("main").querySelectorAll(BLOCKS).forEach(function (el) {
+      if (!el.getClientRects().length || (skip && el.matches(skip))) return;
+      var y = el.getBoundingClientRect().top;
+      if (y >= line) { if (!below || y < below.y) below = { el: el, y: y }; }
+      else if (!above || y > above.y) above = { el: el, y: y };
     });
-}
+    return below && below.y < window.innerHeight ? below : above;
+  }
+  function swap(lang) {
+    var anchor = findAnchor();
+    var target = anchor && counterpart(anchor.el, lang);
+    root.setAttribute("data-lang", lang);
+    root.lang = lang;
+    sync();
+    if (target) window.scrollBy({ top: target.getBoundingClientRect().top - anchor.y, behavior: "instant" });
+  }
 
-if (sidebar && sidebarToggle) {
-    sidebarToggle.addEventListener("click", () => {
-        const isOpen = sidebar.classList.toggle("sidebar--open");
-        sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+  var FADE_MS = 50; /* one half of the fade; matches the opacity transition in styles.css */
+  var swapTimer = 0;
+  function setLang(lang) {
+    save("portfolio-lang", lang);
+    dropParam("lang");
+    clearTimeout(swapTimer);
+    if (lang === root.getAttribute("data-lang") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.remove("lang-swap");
+      if (lang !== root.getAttribute("data-lang")) swap(lang);
+      return;
+    }
+    root.classList.add("lang-swap");
+    swapTimer = setTimeout(function () {
+      swap(lang);
+      root.classList.remove("lang-swap");
+    }, FADE_MS);
+  }
+
+  langButtons.forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set")); });
+  });
+  if (themeButton) {
+    themeButton.addEventListener("click", function () {
+      var theme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", theme);
+      save("portfolio-theme", theme);
+      dropParam("theme");
+      sync();
     });
-}
+  }
+
+  /* A shared ?lang=ko / ?theme=dark link keeps its setting on the next page too. */
+  var query = new URLSearchParams(location.search);
+  if (/^(en|ko)$/.test(query.get("lang"))) save("portfolio-lang", query.get("lang"));
+  if (/^(light|dark)$/.test(query.get("theme"))) save("portfolio-theme", query.get("theme"));
+
+  sync();
+})();

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sunwoo Yeon | Portfolio</title>
     <meta name="description" content="Portfolio of Sunwoo Yeon, M.S. student in Computer Engineering at Kwangwoon University (BCML).">
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" href="data:,">
     <link rel="apple-touch-icon" href="assets/images/profile.jpg">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sunwoo Yeon | Portfolio">
@@ -26,25 +26,28 @@
             display: grid;
             place-items: center;
             padding: 24px;
-            font-family: "Inter", sans-serif;
-            background: #eef3f8;
-            color: #112033;
-        }
-
-        main {
-            max-width: 520px;
-            text-align: center;
-            line-height: 1.7;
+            box-sizing: border-box;
+            font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+            line-height: 1.6;
+            background: #fafaf8;
+            color: #17171a;
         }
 
         a {
-            color: #0f62fe;
-            font-weight: 700;
-            text-decoration: none;
+            color: #b83a08;
+            font-weight: 600;
+            text-underline-offset: 3px;
         }
 
-        a:hover {
-            text-decoration: underline;
+        a:focus-visible {
+            outline: 2px solid #d9480f;
+            outline-offset: 2px;
+            border-radius: 6px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body { background: #0f0f11; color: #f2f2f0; }
+            a { color: #ff9a68; }
         }
     </style>
 </head>

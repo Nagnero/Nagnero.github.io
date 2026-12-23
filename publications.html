@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-theme="light" data-title-ko="연선우 | 논문">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sunwoo Yeon | Publications</title>
     <meta name="description" content="Publications by Sunwoo Yeon: two published journal articles (MDPI Electronics, MDPI Sensors), one journal manuscript under review, and conference papers on time-series forecasting, multimodal learning, and healthcare AI.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" href="data:,">
     <link rel="apple-touch-icon" href="assets/images/profile.jpg">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sunwoo Yeon | Publications">
@@ -20,196 +18,242 @@
     <meta name="twitter:description" content="Publications by Sunwoo Yeon: two published journal articles (MDPI Electronics, MDPI Sensors), one journal manuscript under review, and conference papers on time-series forecasting, multimodal learning, and healthcare AI.">
     <meta name="twitter:image" content="https://nagnero.github.io/assets/images/profile.jpg">
     <script>
-        (function () {
-            var stored = localStorage.getItem("portfolio-theme");
-            if ((stored || "light") === "light") {
-                document.documentElement.classList.add("theme-light");
-            }
-        })();
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search), t = null, l = null;
+      try { t = localStorage.getItem("portfolio-theme"); l = localStorage.getItem("portfolio-lang"); } catch (e) {}
+      var pt = q.get("theme"), pl = q.get("lang");
+      if (pt === "dark" || pt === "light") t = pt;
+      if (pl === "ko" || pl === "en") l = pl;
+      d.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+      d.setAttribute("data-lang", l === "ko" ? "ko" : "en");
+      d.lang = d.getAttribute("data-lang");
+    })();
     </script>
 </head>
 <body data-page="publications">
-    <div class="page-bg"></div>
+    <header id="site-header"></header>
 
-    <div class="portfolio-shell">
-        <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="false" aria-controls="sidebar">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <aside class="sidebar" id="sidebar"></aside>
-
-        <main class="workspace">
-            <header class="workspace__hero fade-up">
-                <div>
-                    <p class="eyebrow">Publications</p>
-                </div>
-            </header>
-
-            <div class="content-stack">
-                <section class="panel fade-up">
-                    <div class="panel-header">
-                        <h3>Journal</h3>
-                    </div>
-                    <div class="publication-list">
-                        <article class="publication-entry">
-                            <p class="publication-date">Sep 2026</p>
-                            <h4 class="publication-title">GARS: Gap-Aware Residual Selection for Long-Horizon Time-Series Forecasting</h4>
-                            <p class="publication-authors">
-                                <span class="author-highlight">Sunwoo Yeon</span>, Jaeyong Kim, Hyeonjung Kim, Jihwan Won,
-                                Hyeonwoo Kim, Donggyu Sim, and Cheolsoo Park
-                            </p>
-                            <p class="publication-venue"><em>Electronics</em> 15(18), 4137 (2026) · <a href="https://doi.org/10.3390/electronics15184137" target="_blank" rel="noreferrer">doi:10.3390/electronics15184137</a></p>
-                            <p class="publication-summary">
-                                Proposed a plug-in module that improves the long-horizon forecasts of existing backbone models, evaluated on five benchmarks with four backbones (PatchTST, iTransformer, TimeMixer, TimesNet) and reducing normalized MSE by 6.6% on average.
-                            </p>
-                            <div class="chip-row publication-chip-row" aria-label="Journal keywords">
-                                <span>Time Series Forecasting</span>
-                                <span>Long-Horizon Forecasting</span>
-                                <span>Plug-in Module</span>
-                                <span>MDPI Electronics</span>
-                            </div>
-                        </article>
-
-                        <article class="publication-entry">
-                            <p class="publication-date">May 2026</p>
-                            <h4 class="publication-title">Fall-from-Bed Risk Prediction Using Physics-Based Bed Simulation</h4>
-                            <p class="publication-authors">
-                                Jaeyong Kim, Hyeonwoo Kim, Jihwan Won, Jiwoon Lee, Hyeonjung Kim,
-                                <span class="author-highlight">Sunwoo Yeon</span>, Ryanghee Sohn, Youngho Cho, and Cheolsoo Park
-                            </p>
-                            <p class="publication-venue"><em>Sensors</em> 26(10), 2979 (2026) · <a href="https://doi.org/10.3390/s26102979" target="_blank" rel="noreferrer">doi:10.3390/s26102979</a></p>
-                            <p class="publication-summary">
-                                Proposed a physics-based bed-human simulation pipeline in MuJoCo and learned a value-style risk predictor that estimates fall-from-bed risk from a single static in-bed posture.
-                            </p>
-                            <div class="chip-row publication-chip-row" aria-label="Journal keywords">
-                                <span>Healthcare AI</span>
-                                <span>Simulation</span>
-                                <span>Risk Prediction</span>
-                                <span>MuJoCo</span>
-                            </div>
-                        </article>
-
-                        <article class="publication-entry">
-                            <p class="publication-date">Under Review</p>
-                            <h4 class="publication-title">Velocity-Constrained Representation Learning for sEMG-Based Handwriting Recognition</h4>
-                            <p class="publication-authors">
-                                Jihwan Won, Hyeonjung Kim, Jiwoon Lee, Junghwan Lee,
-                                <span class="author-highlight">Sunwoo Yeon</span>, and Cheolsoo Park
-                            </p>
-                            <p class="publication-venue">Submitted to <em>IEEE Transactions on Neural Systems and Rehabilitation Engineering</em></p>
-                            <p class="publication-summary">
-                                Improved wearable sEMG-based handwriting recognition by learning pen velocity as an auxiliary target alongside character classification, extending our earlier conference work on EMG pen-writing recognition.
-                            </p>
-                            <div class="chip-row publication-chip-row" aria-label="Journal keywords">
-                                <span>sEMG</span>
-                                <span>Handwriting Recognition</span>
-                                <span>Multi-Task Learning</span>
-                                <span>Wearable Sensing</span>
-                            </div>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="panel fade-up">
-                    <div class="panel-header">
-                        <h3>Conference</h3>
-                    </div>
-                    <div class="publication-list">
-                        <article class="publication-entry">
-                            <p class="publication-date">Jun 2026</p>
-                            <h4 class="publication-title">Patch-Length Sensitivity Analysis of a Plug-and-Play Patch-Localized Denoising Module for Long-Term Time Series Forecasting</h4>
-                            <p class="publication-authors">
-                                <span class="author-highlight">Sunwoo Yeon</span>, Hyeonjung Kim, Jihwan Won, Jaeyong Kim, Hyeonwoo Kim, and Cheolsoo Park
-                            </p>
-                            <p class="publication-venue">2026 Summer Annual Conference of the Institute of Electronics and Information Engineers (IEIE)</p>
-                            <p class="publication-summary">
-                                Analyzed how patch length affects a plug-and-play, patch-localized denoising module for long-term time series forecasting.
-                            </p>
-                            <div class="chip-row publication-chip-row" aria-label="Conference keywords">
-                                <span>Time Series Forecasting</span>
-                                <span>Denoising</span>
-                                <span>Sensitivity Analysis</span>
-                            </div>
-                        </article>
-
-                        <article class="publication-entry">
-                            <p class="publication-date">Dec 2025</p>
-                            <h4 class="publication-title">Multi-Task Learning Network for Trajectory Estimation and Classification for Wearable EMG-based Pen Writing Recognition</h4>
-                            <p class="publication-authors">
-                                Hyeonjung Kim, <span class="author-highlight">Sunwoo Yeon</span>, Jihwan Won, and Cheolsoo Park
-                            </p>
-                            <p class="publication-venue">2025 Annual Winter Conference of the Korean Institute of Broadcast and Media Engineers (KIBME)</p>
-                            <p class="publication-summary">
-                                Introduced a multitask learning framework that jointly estimates pen trajectory and character class so the model learns motion-aware representations from wearable EMG rather than relying on direct end-to-end classification alone.
-                            </p>
-                            <div class="chip-row publication-chip-row" aria-label="Conference keywords">
-                                <span>Wearable EMG</span>
-                                <span>Multi-Task Learning</span>
-                                <span>Trajectory Estimation</span>
-                                <span>HCI</span>
-                            </div>
-                        </article>
-
-                        <article class="publication-entry">
-                            <p class="publication-date">Nov 2025</p>
-                            <h4 class="publication-title">Robust Hand Pose Estimation in Occluded Environments through Fusion of Electromyography (EMG) and Visual Information</h4>
-                            <p class="publication-authors">
-                                <span class="author-highlight">Sunwoo Yeon</span>, Jihwan Won, Hanwoong Ryu, Jaeyong Kim, Hyeonjung Kim, and Cheolsoo Park
-                            </p>
-                            <p class="publication-venue">2025 Fall Annual Conference of the Institute of Electronics and Information Engineers (IEIE)</p>
-                            <p class="publication-summary">
-                                Proposed a dual-branch fusion network that combines occluded visual hand coordinates with eight-channel EMG signals to recover more reliable hand pose estimates under self-occlusion.
-                            </p>
-                            <div class="chip-row publication-chip-row" aria-label="Conference keywords">
-                                <span>EMG</span>
-                                <span>Hand Pose Estimation</span>
-                                <span>Multimodal Fusion</span>
-                                <span>Occlusion Robustness</span>
-                            </div>
-                        </article>
-
-                        <article class="publication-entry">
-                            <p class="publication-date">Aug 2025</p>
-                            <h4 class="publication-title">Enhancing Human Action Recognition with Modular DVS-RGB Fusion</h4>
-                            <p class="publication-authors">
-                                Jihwan Won, Hanwoong Ryu, <span class="author-highlight">Sunwoo Yeon</span>, Junghwan Lee, Jaeyong Kim, and Cheolsoo Park
-                            </p>
-                            <p class="publication-venue">2025 International Conference on Metaverse Computing, Networking and Applications (MetaCom) · <a href="https://doi.org/10.1109/MetaCom65502.2025.00014" target="_blank" rel="noreferrer">doi:10.1109/MetaCom65502.2025.00014</a></p>
-                            <p class="publication-summary">
-                                Presented a modular network that augments RGB-based action recognition with auxiliary RGB-to-event generation and shared embeddings to improve robustness under environmental noise and dynamic scene changes.
-                            </p>
-                            <div class="chip-row publication-chip-row" aria-label="Conference keywords">
-                                <span>Action Recognition</span>
-                                <span>DVS-RGB Fusion</span>
-                                <span>Multitask Learning</span>
-                                <span>IEEE MetaCom</span>
-                            </div>
-                        </article>
-
-                        <article class="publication-entry">
-                            <p class="publication-date">May 2025</p>
-                            <h4 class="publication-title">Infant Cry Detection via Finetuning the Video Modality of a Pretrained Multimodal Transformer</h4>
-                            <p class="publication-authors">
-                                Jaeyong Kim, Hanwoong Ryu, Junghwan Lee, <span class="author-highlight">Sunwoo Yeon</span>, Woojin Choi, Ryanghee Sohn, and Cheolsoo Park
-                            </p>
-                            <p class="publication-venue">2025 Spring Conference of the Korean Society of Medical and Biological Engineering (KOSOMBE)</p>
-                            <p class="publication-summary">
-                                Fine-tuned the video branch of a pretrained VATT model for infant cry detection and showed stronger classification performance than conventional unimodal baselines and simple multimodal fusion approaches.
-                            </p>
-                            <div class="chip-row publication-chip-row" aria-label="Conference keywords">
-                                <span>Infant Cry Detection</span>
-                                <span>VATT</span>
-                                <span>Multimodal Learning</span>
-                                <span>Healthcare AI</span>
-                            </div>
-                        </article>
-                    </div>
-                </section>
+    <main>
+        <section class="page-head">
+            <div class="wrap">
+                <h1 class="i18n"><span lang="en">Publications</span><span lang="ko">논문</span></h1>
+                <div class="lede i18n-block"><p lang="en">Two published journal articles, one journal manuscript under review, and five conference papers.</p><p lang="ko">게재된 저널 논문 2편, 심사 중인 저널 원고 1편, 학술대회 논문 5편입니다.</p></div>
             </div>
-        </main>
-    </div>
+        </section>
+
+        <section class="block">
+            <div class="wrap">
+                <div class="sec-head">
+                    <h2 class="i18n"><span lang="en">Journal</span><span lang="ko">저널</span></h2>
+                </div>
+                <ul class="pubs">
+                    <li class="pub">
+                        <div class="side">
+                            <span class="venue">MDPI Electronics</span>
+                            <span class="date i18n"><span lang="en">Sep 2026</span><span lang="ko">2026.09</span></span>
+                        </div>
+                        <div class="body">
+                            <h3>GARS: Gap-Aware Residual Selection for Long-Horizon Time-Series Forecasting</h3>
+                            <p class="auth"><b>Sunwoo Yeon</b>, Jaeyong Kim, Hyeonjung Kim, Jihwan Won, Hyeonwoo Kim, Donggyu Sim, and Cheolsoo Park</p>
+                            <p class="meta"><em>Electronics</em> 15(18), 4137 (2026)&nbsp;· <a href="https://doi.org/10.3390/electronics15184137" target="_blank" rel="noreferrer">doi:10.3390/electronics15184137</a></p>
+                            <div class="sum i18n-block">
+                                <p lang="en">Proposed a plug-in module that improves the long-horizon forecasts of existing backbone models, evaluated on five benchmarks with four backbones (PatchTST, iTransformer, TimeMixer, TimesNet) and reducing normalized MSE by 6.6% on average.</p>
+                                <p lang="ko">기존 백본 모델의 장기 예측을 개선하는 플러그인 모듈을 제안했습니다. 5개 벤치마크와 4개 백본(PatchTST, iTransformer, TimeMixer, TimesNet)에서 평가해 정규화 MSE를 평균 6.6% 줄였습니다.</p>
+                            </div>
+                            <div class="chips">
+                                <span class="chip">Time Series Forecasting</span>
+                                <span class="chip">Long-Horizon Forecasting</span>
+                                <span class="chip">Plug-in Module</span>
+                                <span class="chip">MDPI Electronics</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="pub">
+                        <div class="side">
+                            <span class="venue">MDPI Sensors</span>
+                            <span class="date i18n"><span lang="en">May 2026</span><span lang="ko">2026.05</span></span>
+                        </div>
+                        <div class="body">
+                            <h3>Fall-from-Bed Risk Prediction Using Physics-Based Bed Simulation</h3>
+                            <p class="auth">Jaeyong Kim, Hyeonwoo Kim, Jihwan Won, Jiwoon Lee, Hyeonjung Kim, <b>Sunwoo Yeon</b>, Ryanghee Sohn, Youngho Cho, and Cheolsoo Park</p>
+                            <p class="meta"><em>Sensors</em> 26(10), 2979 (2026)&nbsp;· <a href="https://doi.org/10.3390/s26102979" target="_blank" rel="noreferrer">doi:10.3390/s26102979</a></p>
+                            <div class="sum i18n-block">
+                                <p lang="en">Proposed a physics-based bed-human simulation pipeline in MuJoCo and learned a value-style risk predictor that estimates fall-from-bed risk from a single static in-bed posture.</p>
+                                <p lang="ko">MuJoCo로 물리 기반 침대-인체 시뮬레이션 파이프라인을 제안하고, 침대 위 정적 자세 하나로 낙상 위험을 추정하는 가치 함수 형태의 위험 예측기를 학습했습니다.</p>
+                            </div>
+                            <div class="chips">
+                                <span class="chip">Healthcare AI</span>
+                                <span class="chip">Simulation</span>
+                                <span class="chip">Risk Prediction</span>
+                                <span class="chip">MuJoCo</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="pub">
+                        <div class="side">
+                            <span class="venue review i18n"><span lang="en">Under Review</span><span lang="ko">심사 중</span></span>
+                        </div>
+                        <div class="body">
+                            <h3>Velocity-Constrained Representation Learning for sEMG-Based Handwriting Recognition</h3>
+                            <p class="auth">Jihwan Won, Hyeonjung Kim, Jiwoon Lee, Junghwan Lee, <b>Sunwoo Yeon</b>, and Cheolsoo Park</p>
+                            <div class="i18n-block">
+                                <div lang="en">
+                                    <p class="meta">Submitted to <em>IEEE Transactions on Neural Systems and Rehabilitation Engineering</em></p>
+                                    <p class="sum">Improved wearable sEMG-based handwriting recognition by learning pen velocity as an auxiliary target alongside character classification, extending our earlier conference work on EMG pen-writing recognition.</p>
+                                </div>
+                                <div lang="ko">
+                                    <p class="meta"><em>IEEE Transactions on Neural Systems and Rehabilitation Engineering</em> 투고</p>
+                                    <p class="sum">문자 분류와 함께 펜 속도를 보조 목표로 학습해 웨어러블 sEMG 기반 필기 인식을 개선했습니다. EMG 필기 인식에 관한 이전 학술대회 연구를 확장한 것입니다.</p>
+                                </div>
+                            </div>
+                            <div class="chips">
+                                <span class="chip">sEMG</span>
+                                <span class="chip">Handwriting Recognition</span>
+                                <span class="chip">Multi-Task Learning</span>
+                                <span class="chip">Wearable Sensing</span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="wrap">
+                <div class="sec-head">
+                    <h2 class="i18n"><span lang="en">Conference</span><span lang="ko">학술대회</span></h2>
+                </div>
+                <ul class="pubs conf-list">
+                    <li class="pub">
+                        <div class="side">
+                            <span class="venue conf">IEIE</span>
+                            <span class="date i18n"><span lang="en">Jun 2026</span><span lang="ko">2026.06</span></span>
+                        </div>
+                        <div class="body">
+                            <h3>Patch-Length Sensitivity Analysis of a Plug-and-Play Patch-Localized Denoising Module for Long-Term Time Series Forecasting</h3>
+                            <p class="auth"><b>Sunwoo Yeon</b>, Hyeonjung Kim, Jihwan Won, Jaeyong Kim, Hyeonwoo Kim, and Cheolsoo Park</p>
+                            <div class="i18n-block">
+                                <div lang="en">
+                                    <p class="meta">2026 Summer Annual Conference of the Institute of Electronics and Information Engineers (IEIE)</p>
+                                    <p class="sum">Analyzed how patch length affects a plug-and-play, patch-localized denoising module for long-term time series forecasting.</p>
+                                </div>
+                                <div lang="ko">
+                                    <p class="meta">대한전자공학회 2026년도 하계종합학술대회</p>
+                                    <p class="sum">장기 시계열 예측을 위한 플러그 앤 플레이 방식의 패치 단위 디노이징 모듈에 패치 길이가 미치는 영향을 분석했습니다.</p>
+                                </div>
+                            </div>
+                            <div class="chips">
+                                <span class="chip">Time Series Forecasting</span>
+                                <span class="chip">Denoising</span>
+                                <span class="chip">Sensitivity Analysis</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="pub">
+                        <div class="side">
+                            <span class="venue conf">KIBME</span>
+                            <span class="date i18n"><span lang="en">Dec 2025</span><span lang="ko">2025.12</span></span>
+                        </div>
+                        <div class="body">
+                            <h3>Multi-Task Learning Network for Trajectory Estimation and Classification for Wearable EMG-based Pen Writing Recognition</h3>
+                            <p class="auth">Hyeonjung Kim, <b>Sunwoo Yeon</b>, Jihwan Won, and Cheolsoo Park</p>
+                            <div class="i18n-block">
+                                <div lang="en">
+                                    <p class="meta">2025 Annual Winter Conference of the Korean Institute of Broadcast and Media Engineers (KIBME)</p>
+                                    <p class="sum">Introduced a multitask learning framework that jointly estimates pen trajectory and character class so the model learns motion-aware representations from wearable EMG rather than relying on direct end-to-end classification alone.</p>
+                                </div>
+                                <div lang="ko">
+                                    <p class="meta">2025년 한국방송·미디어공학회 동계학술대회</p>
+                                    <p class="sum">펜 궤적과 문자 클래스를 함께 추정하는 멀티태스크 학습 프레임워크를 제안해, 모델이 종단 간 분류에만 의존하지 않고 웨어러블 EMG에서 움직임을 반영한 표현을 학습하도록 했습니다.</p>
+                                </div>
+                            </div>
+                            <div class="chips">
+                                <span class="chip">Wearable EMG</span>
+                                <span class="chip">Multi-Task Learning</span>
+                                <span class="chip">Trajectory Estimation</span>
+                                <span class="chip">HCI</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="pub">
+                        <div class="side">
+                            <span class="venue conf">IEIE</span>
+                            <span class="date i18n"><span lang="en">Nov 2025</span><span lang="ko">2025.11</span></span>
+                        </div>
+                        <div class="body">
+                            <h3>Robust Hand Pose Estimation in Occluded Environments through Fusion of Electromyography (EMG) and Visual Information</h3>
+                            <p class="auth"><b>Sunwoo Yeon</b>, Jihwan Won, Hanwoong Ryu, Jaeyong Kim, Hyeonjung Kim, and Cheolsoo Park</p>
+                            <div class="i18n-block">
+                                <div lang="en">
+                                    <p class="meta">2025 Fall Annual Conference of the Institute of Electronics and Information Engineers (IEIE)</p>
+                                    <p class="sum">Proposed a dual-branch fusion network that combines occluded visual hand coordinates with eight-channel EMG signals to recover more reliable hand pose estimates under self-occlusion.</p>
+                                </div>
+                                <div lang="ko">
+                                    <p class="meta">대한전자공학회 2025년도 추계학술대회</p>
+                                    <p class="sum">가려진 시각 손 좌표와 8채널 EMG 신호를 결합하는 이중 분기 융합 네트워크를 제안해, 자기 가림 상황에서도 더 안정적으로 손 자세를 추정했습니다.</p>
+                                </div>
+                            </div>
+                            <div class="chips">
+                                <span class="chip">EMG</span>
+                                <span class="chip">Hand Pose Estimation</span>
+                                <span class="chip">Multimodal Fusion</span>
+                                <span class="chip">Occlusion Robustness</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="pub">
+                        <div class="side">
+                            <span class="venue conf">IEEE MetaCom</span>
+                            <span class="date i18n"><span lang="en">Aug 2025</span><span lang="ko">2025.08</span></span>
+                        </div>
+                        <div class="body">
+                            <h3>Enhancing Human Action Recognition with Modular DVS-RGB Fusion</h3>
+                            <p class="auth">Jihwan Won, Hanwoong Ryu, <b>Sunwoo Yeon</b>, Junghwan Lee, Jaeyong Kim, and Cheolsoo Park</p>
+                            <p class="meta">2025 International Conference on Metaverse Computing, Networking and Applications (MetaCom)&nbsp;· <a href="https://doi.org/10.1109/MetaCom65502.2025.00014" target="_blank" rel="noreferrer">doi:10.1109/MetaCom65502.2025.00014</a></p>
+                            <div class="sum i18n-block">
+                                <p lang="en">Presented a modular network that augments RGB-based action recognition with auxiliary RGB-to-event generation and shared embeddings to improve robustness under environmental noise and dynamic scene changes.</p>
+                                <p lang="ko">보조 RGB-이벤트 생성과 공유 임베딩으로 RGB 기반 행동 인식을 보강하는 모듈형 네트워크를 발표했습니다. 환경 잡음과 동적인 장면 변화에 대한 강건성을 높이는 것이 목적입니다.</p>
+                            </div>
+                            <div class="chips">
+                                <span class="chip">Action Recognition</span>
+                                <span class="chip">DVS-RGB Fusion</span>
+                                <span class="chip">Multitask Learning</span>
+                                <span class="chip">IEEE MetaCom</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="pub">
+                        <div class="side">
+                            <span class="venue conf">KOSOMBE</span>
+                            <span class="date i18n"><span lang="en">May 2025</span><span lang="ko">2025.05</span></span>
+                        </div>
+                        <div class="body">
+                            <h3>Infant Cry Detection via Finetuning the Video Modality of a Pretrained Multimodal Transformer</h3>
+                            <p class="auth">Jaeyong Kim, Hanwoong Ryu, Junghwan Lee, <b>Sunwoo Yeon</b>, Woojin Choi, Ryanghee Sohn, and Cheolsoo Park</p>
+                            <div class="i18n-block">
+                                <div lang="en">
+                                    <p class="meta">2025 Spring Conference of the Korean Society of Medical and Biological Engineering (KOSOMBE)</p>
+                                    <p class="sum">Fine-tuned the video branch of a pretrained VATT model for infant cry detection and showed stronger classification performance than conventional unimodal baselines and simple multimodal fusion approaches.</p>
+                                </div>
+                                <div lang="ko">
+                                    <p class="meta">2025 대한의용생체공학회 춘계학술대회</p>
+                                    <p class="sum">사전학습된 VATT 모델의 영상 분기를 영유아 울음 탐지에 맞게 파인튜닝해, 기존 단일 모달 기준 모델과 단순 멀티모달 융합 방식보다 높은 분류 성능을 보였습니다.</p>
+                                </div>
+                            </div>
+                            <div class="chips">
+                                <span class="chip">Infant Cry Detection</span>
+                                <span class="chip">VATT</span>
+                                <span class="chip">Multimodal Learning</span>
+                                <span class="chip">Healthcare AI</span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
 
     <script src="script.js"></script>
 </body>

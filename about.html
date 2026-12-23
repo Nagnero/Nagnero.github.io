@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-theme="light" data-title-ko="연선우 | 소개">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sunwoo Yeon | About Me</title>
     <meta name="description" content="Portfolio homepage for Sunwoo Yeon, an M.S. student in Computer Engineering at Kwangwoon University and member of BCML.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" href="data:,">
     <link rel="apple-touch-icon" href="assets/images/profile.jpg">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sunwoo Yeon | About Me">
@@ -20,300 +18,308 @@
     <meta name="twitter:description" content="Portfolio homepage for Sunwoo Yeon, an M.S. student in Computer Engineering at Kwangwoon University and member of BCML.">
     <meta name="twitter:image" content="https://nagnero.github.io/assets/images/profile.jpg">
     <script>
-        (function () {
-            var stored = localStorage.getItem("portfolio-theme");
-            if ((stored || "light") === "light") {
-                document.documentElement.classList.add("theme-light");
-            }
-        })();
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search), t = null, l = null;
+      try { t = localStorage.getItem("portfolio-theme"); l = localStorage.getItem("portfolio-lang"); } catch (e) {}
+      var pt = q.get("theme"), pl = q.get("lang");
+      if (pt === "dark" || pt === "light") t = pt;
+      if (pl === "ko" || pl === "en") l = pl;
+      d.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+      d.setAttribute("data-lang", l === "ko" ? "ko" : "en");
+      d.lang = d.getAttribute("data-lang");
+    })();
     </script>
 </head>
 <body data-page="about">
-    <div class="page-bg"></div>
+    <header id="site-header"></header>
 
-    <div class="portfolio-shell">
-        <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="false" aria-controls="sidebar">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
-        <aside class="sidebar" id="sidebar"></aside>
-
-        <main class="workspace">
-            <header class="workspace__hero fade-up">
-                <div class="hero-copy">
-                    <p class="eyebrow">About Me</p>
-                    <p class="hero-text">
-                        I am currently pursuing the M.S. degree in Computer Engineering at Kwangwoon University,
-                        which I began in September 2025. I am a member of the Bio-Computing &amp; Machine Learning
-                        Laboratory (BCML), where I work under the supervision of Prof. Cheolsoo Park.
-                    </p>
-                    <p class="hero-text">
-                        My research interests include deep learning, time series analysis, and LLM agent
-                        systems. I am especially interested in turning research ideas into interpretable,
-                        inspectable, and usable software systems.
-                    </p>
-                    <div class="chip-row">
-                        <span>Deep Learning</span>
-                        <span>Time Series Analysis</span>
-                        <span>LLM Agent Systems</span>
-                        <span>Interpretable AI</span>
+    <main>
+        <section class="hero">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div>
+                        <h1 class="i18n"><span lang="en">Sunwoo Yeon</span><span lang="ko">연선우</span></h1>
+                        <div class="intro i18n-block">
+                            <div lang="en">
+                                <p class="role">M.S. Student, Computer Engineering at Kwangwoon University</p>
+                                <p>I am currently pursuing the M.S. degree in Computer Engineering at Kwangwoon University, which I began in September 2025. I am a member of the Bio-Computing &amp; Machine Learning Laboratory (BCML), where I work under the supervision of Prof. Cheolsoo Park.</p>
+                                <p>My research interests include deep learning, time series analysis, and LLM agent systems. I am especially interested in turning research ideas into interpretable, inspectable, and usable software systems.</p>
+                            </div>
+                            <div lang="ko">
+                                <p class="role">석사과정생 · 광운대학교 컴퓨터공학과</p>
+                                <p>광운대학교 컴퓨터공학과 석사과정에 재학 중입니다(2025년 9월 입학). 박철수 교수님 지도 아래 바이오컴퓨팅·머신러닝 연구실(BCML)에서 연구하고 있습니다.</p>
+                                <p>딥러닝, 시계열 분석, LLM 에이전트 시스템을 연구하며, 연구 아이디어를 해석·검증할 수 있고 실제로 쓸 수 있는 소프트웨어로 만드는 일에 관심이 있습니다.</p>
+                            </div>
+                        </div>
+                        <div class="chips">
+                            <span class="chip">Deep Learning</span>
+                            <span class="chip">Time Series Analysis</span>
+                            <span class="chip">LLM Agent Systems</span>
+                            <span class="chip">Interpretable AI</span>
+                        </div>
+                        <div class="btns">
+                            <a class="btn primary" href="publications.html"><span class="i18n"><span lang="en">View all publications</span><span lang="ko">논문 전체 보기</span></span></a>
+                            <a class="btn" href="projects.html"><span class="i18n"><span lang="en">View all projects</span><span lang="ko">프로젝트 전체 보기</span></span></a>
+                            <a class="btn" href="https://github.com/Nagnero" target="_blank" rel="noreferrer">GitHub <span class="ext" aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                    <div class="photo-wrap">
+                        <img class="photo" src="assets/images/profile.jpg" width="549" height="726" alt="Sunwoo Yeon profile photo" onerror="this.onerror=null;this.src='assets/images/profile-placeholder.svg'">
                     </div>
                 </div>
-            </header>
-
-            <div class="content-stack">
-                <section class="panel fade-up">
-                    <div class="panel-header">
-                        <h3>Education</h3>
+                <div class="tiles">
+                    <a class="tile" href="publications.html">
+                        <b>2</b>
+                        <span class="cap i18n-block"><span lang="en"><strong>Journal articles published</strong>MDPI Electronics, Sensors</span><span lang="ko"><strong>저널 논문 게재</strong>MDPI Electronics, Sensors</span></span>
+                    </a>
+                    <a class="tile" href="publications.html">
+                        <b>5</b>
+                        <span class="cap i18n-block"><span lang="en"><strong>Conference papers</strong>IEIE, KIBME, MetaCom, KOSOMBE</span><span lang="ko"><strong>학술대회 논문</strong>IEIE, KIBME, MetaCom, KOSOMBE</span></span>
+                    </a>
+                    <div class="tile">
+                        <b>ETRI</b>
+                        <span class="cap i18n-block"><span lang="en"><strong>AI Research Intern</strong>Jul – Aug 2025</span><span lang="ko"><strong>연구연수생 (AI 연구 인턴)</strong>2025.07 – 2025.08</span></span>
                     </div>
-                    <div class="panel-body">
-                        <div class="education-timeline" aria-label="Education timeline">
-                            <article class="education-record is-current">
-                                <div class="education-record__rail" aria-hidden="true">
-                                    <span class="education-record__dot"></span>
-                                </div>
-                                <div class="education-record__body">
-                                    <div class="education-record__topline">
-                                        <span class="timeline-label">Current</span>
-                                    </div>
-                                    <div>
-                                        <h4 class="education-degree">M.S. in Computer Engineering</h4>
-                                        <p class="education-school">Kwangwoon University</p>
-                                    </div>
-                                    <div class="education-period">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h3zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1zm-3-4V4H15v2H9V4H7v2H4v2h16V6z"/></svg>
-                                        <span>Sep 2025 - Feb 2027 (Expected)</span>
-                                    </div>
-                                    <ul class="education-facts">
-                                        <li><strong>Advisor:</strong> Prof. Cheolsoo Park</li>
-                                        <li><strong>Laboratory:</strong> Bio-Computing &amp; Machine Learning Laboratory (BCML)</li>
-                                        <li><strong>GPA:</strong> 4.25 / 4.5</li>
-                                    </ul>
-                                </div>
-                            </article>
-
-                            <article class="education-record">
-                                <div class="education-record__rail" aria-hidden="true">
-                                    <span class="education-record__dot"></span>
-                                </div>
-                                <div class="education-record__body">
-                                    <div>
-                                        <h4 class="education-degree">B.S. in Computer Engineering</h4>
-                                        <p class="education-school">Kwangwoon University</p>
-                                    </div>
-                                    <div class="education-period">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h3zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1zm-3-4V4H15v2H9V4H7v2H4v2h16V6z"/></svg>
-                                        <span>Mar 2022 - Aug 2025</span>
-                                    </div>
-                                    <ul class="education-facts">
-                                        <li><strong>Department:</strong> Computer Engineering Major, School of Computer and Information Engineering</li>
-                                        <li><strong>GPA:</strong> 4.08 / 4.5</li>
-                                        <li><strong>Graduation Project:</strong> Video-Audio Multimodal Infant Cry Detection for Smart Baby Bed</li>
-                                    </ul>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="panel fade-up">
-                    <div class="panel-header">
-                        <h3>Research Experience</h3>
-                    </div>
-                    <div class="panel-body">
-                        <div class="experience-timeline" aria-label="Research experience timeline">
-                            <article class="experience-record is-current">
-                                <div class="experience-record__rail" aria-hidden="true">
-                                    <span class="experience-record__dot"></span>
-                                </div>
-                                <div class="experience-record__body">
-                                    <div class="experience-record__topline">
-                                        <span class="timeline-label">Current</span>
-                                    </div>
-                                    <div>
-                                        <h4 class="experience-role">BCML Lab Member</h4>
-                                        <p class="experience-org">Kwangwoon University</p>
-                                    </div>
-                                    <div class="experience-period">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h3zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1zm-3-4V4H15v2H9V4H7v2H4v2h16V6z"/></svg>
-                                        <span>Jan 2024 - Present</span>
-                                    </div>
-                                    <ul class="experience-facts">
-                                        <li><strong>Laboratory:</strong> Bio-Computing &amp; Machine Learning Laboratory (BCML)</li>
-                                        <li><strong>Focus:</strong> Deep learning for time series forecasting and LLM agent systems</li>
-                                        <li><strong>Scope:</strong> Ongoing graduate research and implementation work in practical AI systems</li>
-                                        <li><strong>Research Project:</strong> SNN-based lightweight multimodal LLM design for dynamic object-catching robotic arm research</li>
-                                        <li><strong>Role:</strong> Principal Investigator</li>
-                                        <li><strong>Sponsor:</strong> National Research Foundation of Korea (NRF)</li>
-                                        <li><strong>Project Period:</strong> Sep 2025 - Aug 2026 (Completed)</li>
-                                    </ul>
-                                </div>
-                            </article>
-
-                            <article class="experience-record">
-                                <div class="experience-record__rail" aria-hidden="true">
-                                    <span class="experience-record__dot"></span>
-                                </div>
-                                <div class="experience-record__body">
-                                    <div>
-                                        <h4 class="experience-role">AI Research Intern</h4>
-                                        <p class="experience-org">Electronics and Telecommunications Research Institute (ETRI)</p>
-                                    </div>
-                                    <div class="experience-period">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2h3zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1zm-3-4V4H15v2H9V4H7v2H4v2h16V6z"/></svg>
-                                        <span>Jul 2025 - Aug 2025</span>
-                                    </div>
-                                    <ul class="experience-facts">
-                                        <li><strong>Division:</strong> Fiscal &amp; Economic Policy Intelligence Research Center, Intelligent Information Research Division</li>
-                                        <li><strong>Project:</strong> LangGraph-based multi-agent workflow for construction cost document analysis</li>
-                                        <li><strong>Contribution:</strong> Designed and implemented a LangGraph-based four-agent LLM workflow in a two-person team with a supervising researcher, adding an LLM verification stage on top of the existing rule-based parser</li>
-                                    </ul>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="panel fade-up">
-                    <div class="panel-header">
-                        <h3>Activities &amp; Leadership</h3>
-                    </div>
-                    <div class="activity-stack">
-                        <article class="info-card activity-card">
-                            <div class="activity-topline">
-                                <strong>RE:CODER</strong>
-                                <p class="activity-meta">Jan 2024 - Dec 2024</p>
-                            </div>
-                            <p class="activity-role">Leader and Mentor</p>
-                            <p>
-                                Led RE:CODER, a Computer Engineering department academic study group of about 50 members,
-                                for one year. Refined the group’s operating rules and sub-group structure, and planned and
-                                ran major-course mentoring sessions for junior students during each vacation.
-                            </p>
-                            <p>
-                                Organized study materials, operating procedures, and handoff notes in Notion so they
-                                could be passed clearly to the next cohort.
-                            </p>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="panel fade-up">
-                    <div class="panel-header">
-                        <h3>Honors &amp; Certifications</h3>
-                    </div>
-                    <div class="panel-body">
-                        <div class="split-grid recognition-groups">
-                            <section class="recognition-group">
-                                <div class="panel-header recognition-group__header">
-                                    <h4>Awards &amp; Honors</h4>
-                                </div>
-                                <div class="award-list">
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">Dec 2025</p>
-                                        <div class="award-item__body">
-                                            <strong>23rd Embedded Software Contest</strong>
-                                            <p>Silver Award, Industry-Academia Project Track, Korean Institute of Information Scientists and Engineers (KIISE)</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">2025 Spring</p>
-                                        <div class="award-item__body">
-                                            <strong>Kwangwoon University Academic Excellence Scholarship - Bima</strong>
-                                            <p>Awarded to an academically outstanding student (Top 10%)</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">Dec 2024</p>
-                                        <div class="award-item__body">
-                                            <strong>Hana Digital Power On Project (3rd Cohort)</strong>
-                                            <p>Excellence Award, Hana Financial Group</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">Aug 2024</p>
-                                        <div class="award-item__body">
-                                            <strong>TECH4GOOD Hackathon</strong>
-                                            <p>Excellence Award, SK Telecom &amp; Hana Financial Group</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">2023 Fall</p>
-                                        <div class="award-item__body">
-                                            <strong>Kwangwoon University Academic Excellence Scholarship - Bima</strong>
-                                            <p>Awarded to an academically outstanding student (Top 10%)</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">2022 Fall</p>
-                                        <div class="award-item__body">
-                                            <strong>Kwangwoon University Academic Excellence Scholarship - Chambit</strong>
-                                            <p>Awarded to an academically outstanding student (2nd rank)</p>
-                                        </div>
-                                    </article>
-                                </div>
-                            </section>
-
-                            <section class="recognition-group">
-                                <div class="panel-header recognition-group__header">
-                                    <h4>Certifications &amp; Test Scores</h4>
-                                </div>
-                                <div class="award-list">
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">Sep 2026</p>
-                                        <div class="award-item__body">
-                                            <strong>TOEIC Speaking IH (150)</strong>
-                                            <p>English speaking proficiency</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">Mar 2026</p>
-                                        <div class="award-item__body">
-                                            <strong>SQLD</strong>
-                                            <p>SQL Developer, Korea Data Agency</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">Aug 2025</p>
-                                        <div class="award-item__body">
-                                            <strong>NVIDIA DLI - Fundamentals of Deep Learning</strong>
-                                            <p>Certificate of Competency, NVIDIA Deep Learning Institute</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">Jun 2025</p>
-                                        <div class="award-item__body">
-                                            <strong>ADsP</strong>
-                                            <p>Advanced Data Analytics Semi-Professional, Korea Data Agency</p>
-                                        </div>
-                                    </article>
-
-                                    <article class="info-card award-item">
-                                        <p class="award-item__date">Apr 2025</p>
-                                        <div class="award-item__body">
-                                            <strong>TOEIC 910 / 990</strong>
-                                            <p>English proficiency score</p>
-                                        </div>
-                                    </article>
-
-                                </div>
-                            </section>
-                        </div>
-                    </div>
-                </section>
+                    <a class="tile" href="#honors">
+                        <b>2</b>
+                        <span class="cap i18n-block"><span lang="en"><strong>Excellence Awards</strong>Hana Digital Power On, TECH4GOOD Hackathon</span><span lang="ko"><strong>우수상 수상</strong>하나 디지털 파워온, TECH4GOOD 해커톤</span></span>
+                    </a>
+                </div>
             </div>
-        </main>
-    </div>
+        </section>
+
+        <section class="block" id="education">
+            <div class="wrap">
+                <div class="sec-head"><h2 class="i18n"><span lang="en">Education</span><span lang="ko">학력</span></h2></div>
+                <ol class="tl">
+                <li class="now">
+                    <p class="when i18n"><span lang="en">Sep 2025 – Feb 2027 (Expected)</span><span lang="ko">2025.09 – 2027.02 (졸업 예정)</span></p>
+                    <div class="i18n-block">
+                        <div lang="en">
+                            <h3>M.S. in Computer Engineering <span class="badge-now">Current</span></h3>
+                            <p class="org">Kwangwoon University</p>
+                            <ul class="facts">
+                                <li><strong>Advisor:</strong> Prof. Cheolsoo Park</li>
+                                <li><strong>Laboratory:</strong> Bio-Computing &amp; Machine Learning Laboratory (BCML)</li>
+                                <li><strong>GPA:</strong> 4.25 / 4.5</li>
+                            </ul>
+                        </div>
+                        <div lang="ko">
+                            <h3>컴퓨터공학과 석사과정 <span class="badge-now">현재</span></h3>
+                            <p class="org">광운대학교</p>
+                            <ul class="facts">
+                                <li><strong>지도교수:</strong> 박철수 교수</li>
+                                <li><strong>연구실:</strong> 바이오컴퓨팅·머신러닝 연구실 (BCML)</li>
+                                <li><strong>학점:</strong> 4.25 / 4.5</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <p class="when i18n"><span lang="en">Mar 2022 – Aug 2025</span><span lang="ko">2022.03 – 2025.08</span></p>
+                    <div class="i18n-block">
+                        <div lang="en">
+                            <h3>B.S. in Computer Engineering</h3>
+                            <p class="org">Kwangwoon University</p>
+                            <ul class="facts">
+                                <li><strong>Department:</strong> Computer Engineering Major, School of Computer and Information Engineering</li>
+                                <li><strong>GPA:</strong> 4.08 / 4.5</li>
+                                <li><strong>Graduation Project:</strong> Video-Audio Multimodal Infant Cry Detection for Smart Baby Bed</li>
+                            </ul>
+                        </div>
+                        <div lang="ko">
+                            <h3>컴퓨터공학전공 학사</h3>
+                            <p class="org">광운대학교</p>
+                            <ul class="facts">
+                                <li><strong>소속:</strong> 컴퓨터정보공학부 컴퓨터공학전공</li>
+                                <li><strong>학점:</strong> 4.08 / 4.5</li>
+                                <li><strong>졸업 프로젝트:</strong> 스마트 아기침대를 위한 영상·음성 멀티모달 영유아 울음 탐지</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="block" id="research">
+            <div class="wrap">
+                <div class="sec-head"><h2 class="i18n"><span lang="en">Research Experience</span><span lang="ko">연구 경력</span></h2></div>
+                <ol class="tl">
+                <li class="now">
+                    <p class="when i18n"><span lang="en">Jan 2024 – Present</span><span lang="ko">2024.01 – 현재</span></p>
+                    <div class="i18n-block">
+                        <div lang="en">
+                            <h3>BCML Lab Member <span class="badge-now">Current</span></h3>
+                            <p class="org">Kwangwoon University</p>
+                            <ul class="facts">
+                                <li><strong>Laboratory:</strong> Bio-Computing &amp; Machine Learning Laboratory (BCML)</li>
+                                <li><strong>Focus:</strong> Deep learning for time series forecasting and LLM agent systems</li>
+                                <li><strong>Scope:</strong> Ongoing graduate research and implementation work in practical AI systems</li>
+                                <li><strong>Research Project:</strong> SNN-based lightweight multimodal LLM design for dynamic object-catching robotic arm research</li>
+                                <li><strong>Role:</strong> Principal Investigator</li>
+                                <li><strong>Sponsor:</strong> National Research Foundation of Korea (NRF)</li>
+                                <li><strong>Project Period:</strong> Sep 2025 – Aug 2026 (Completed)</li>
+                            </ul>
+                        </div>
+                        <div lang="ko">
+                            <h3>BCML 연구실 소속 <span class="badge-now">현재</span></h3>
+                            <p class="org">광운대학교</p>
+                            <ul class="facts">
+                                <li><strong>연구실:</strong> 바이오컴퓨팅·머신러닝 연구실 (BCML)</li>
+                                <li><strong>연구 분야:</strong> 시계열 예측을 위한 딥러닝, LLM 에이전트 시스템</li>
+                                <li><strong>범위:</strong> 실용적인 AI 시스템에 대한 대학원 연구와 구현</li>
+                                <li><strong>연구 과제:</strong> 동적 물체 캐칭 로봇팔 연구를 위한 SNN 기반 경량 멀티모달 LLM 설계</li>
+                                <li><strong>역할:</strong> 연구책임자</li>
+                                <li><strong>지원 기관:</strong> 한국연구재단 (NRF)</li>
+                                <li><strong>과제 기간:</strong> 2025.09 – 2026.08 (종료)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <p class="when i18n"><span lang="en">Jul 2025 – Aug 2025</span><span lang="ko">2025.07 – 2025.08</span></p>
+                    <div class="i18n-block">
+                        <div lang="en">
+                            <h3>AI Research Intern</h3>
+                            <p class="org">Electronics and Telecommunications Research Institute (ETRI)</p>
+                            <ul class="facts">
+                                <li><strong>Division:</strong> Fiscal &amp; Economic Policy Intelligence Research Center, Intelligent Information Research Division</li>
+                                <li><strong>Project:</strong> LangGraph-based multi-agent workflow for construction cost document analysis</li>
+                                <li><strong>Contribution:</strong> Designed and implemented a LangGraph-based four-agent LLM workflow in a two-person team with a supervising researcher, adding an LLM verification stage on top of the existing rule-based parser</li>
+                            </ul>
+                        </div>
+                        <div lang="ko">
+                            <h3>연구연수생 (AI 연구 인턴)</h3>
+                            <p class="org">한국전자통신연구원 (ETRI)</p>
+                            <ul class="facts">
+                                <li><strong>부서:</strong> 지능정보연구본부 재정·경제정책지능연구센터</li>
+                                <li><strong>프로젝트:</strong> 건설내역서 분석을 위한 LangGraph 기반 멀티 에이전트 워크플로</li>
+                                <li><strong>기여:</strong> 지도 연구원과 2인 팀으로 LangGraph 기반 <span class="nb">4-agent</span> LLM 워크플로를 설계·구현하여, 기존 규칙 기반 파서의 결과를 LLM으로 검증하는 단계를 추가</li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="block" id="activities">
+            <div class="wrap">
+                <div class="sec-head"><h2 class="i18n"><span lang="en">Activities &amp; Leadership</span><span lang="ko">활동</span></h2></div>
+                <ol class="tl">
+                <li>
+                    <p class="when i18n"><span lang="en">Jan 2024 – Dec 2024</span><span lang="ko">2024.01 – 2024.12</span></p>
+                    <div class="i18n-block">
+                        <div lang="en">
+                            <h3>RE:CODER</h3>
+                            <p class="org">Leader and Mentor</p>
+                            <p>Led RE:CODER, a Computer Engineering department academic study group of about 50 members, for one year. Refined the group’s operating rules and sub-group structure, and planned and ran major-course mentoring sessions for junior students during each vacation.</p>
+                            <p>Organized study materials, operating procedures, and handoff notes in Notion so they could be passed clearly to the next cohort.</p>
+                        </div>
+                        <div lang="ko">
+                            <h3>RE:CODER</h3>
+                            <p class="org">리더 · 멘토</p>
+                            <p>약 50명 규모의 컴퓨터공학과 학술 소모임 RE:CODER의 전체 리더를 1년간 맡았습니다. 운영 규칙과 분과 운영 체계를 정비하고, 방학마다 후배 대상 전공 과목 멘토링을 기획해 운영했습니다.</p>
+                            <p>스터디 자료와 운영 절차, 인수인계 내용을 노션으로 정리해 다음 기수에 넘겼습니다.</p>
+                        </div>
+                    </div>
+                </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="block" id="honors">
+            <div class="wrap">
+                <div class="sec-head"><h2 class="i18n"><span lang="en">Honors &amp; Certifications</span><span lang="ko">수상 · 자격</span></h2></div>
+                <h3 class="sub i18n"><span lang="en">Awards &amp; Honors</span><span lang="ko">수상 · 장학</span></h3>
+                <ul class="list">
+                    <li>
+                        <span class="d i18n"><span lang="en">Dec 2025</span><span lang="ko">2025.12</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">23rd Embedded Software Contest</p><p class="s">Silver Award, Industry-Academia Project Track, Korean Institute of Information Scientists and Engineers (KIISE)</p></div>
+                            <div lang="ko"><p class="t">제23회 임베디드 소프트웨어 경진대회</p><p class="s">은상 (산·학 프로젝트 부문), 한국정보과학회</p></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="d i18n"><span lang="en">2025 Spring</span><span lang="ko">2025 1학기</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">Kwangwoon University Academic Excellence Scholarship - Bima</p><p class="s">Awarded to an academically outstanding student (Top 10%)</p></div>
+                            <div lang="ko"><p class="t">광운대학교 성적우수 장학금 (비마)</p><p class="s">성적 상위 10% 학생에게 수여</p></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="d i18n"><span lang="en">Dec 2024</span><span lang="ko">2024.12</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">Hana Digital Power On Project (3rd Cohort)</p><p class="s">Excellence Award, Hana Financial Group</p></div>
+                            <div lang="ko"><p class="t">하나 디지털 파워온 프로젝트 (3기)</p><p class="s">우수상, 하나금융그룹</p></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="d i18n"><span lang="en">Aug 2024</span><span lang="ko">2024.08</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">TECH4GOOD Hackathon</p><p class="s">Excellence Award, SK Telecom &amp; Hana Financial Group</p></div>
+                            <div lang="ko"><p class="t">TECH4GOOD 해커톤</p><p class="s">우수상, SK텔레콤 · 하나금융그룹</p></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="d i18n"><span lang="en">2023 Fall</span><span lang="ko">2023 2학기</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">Kwangwoon University Academic Excellence Scholarship - Bima</p><p class="s">Awarded to an academically outstanding student (Top 10%)</p></div>
+                            <div lang="ko"><p class="t">광운대학교 성적우수 장학금 (비마)</p><p class="s">성적 상위 10% 학생에게 수여</p></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="d i18n"><span lang="en">2022 Fall</span><span lang="ko">2022 2학기</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">Kwangwoon University Academic Excellence Scholarship - Chambit</p><p class="s">Awarded to an academically outstanding student (2nd rank)</p></div>
+                            <div lang="ko"><p class="t">광운대학교 성적우수 장학금 (참빛)</p><p class="s">성적 2등 학생에게 수여</p></div>
+                        </div>
+                    </li>
+                </ul>
+                <h3 class="sub i18n"><span lang="en">Certifications &amp; Test Scores</span><span lang="ko">자격 · 어학</span></h3>
+                <ul class="list">
+                    <li>
+                        <span class="d i18n"><span lang="en">Sep 2026</span><span lang="ko">2026.09</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">TOEIC Speaking IH (150)</p><p class="s">English speaking proficiency</p></div>
+                            <div lang="ko"><p class="t">TOEIC Speaking IH (150점)</p><p class="s">영어 말하기 시험</p></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="d i18n"><span lang="en">Mar 2026</span><span lang="ko">2026.03</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">SQLD</p><p class="s">SQL Developer, Korea Data Agency</p></div>
+                            <div lang="ko"><p class="t">SQL 개발자 (SQLD)</p><p class="s">한국데이터산업진흥원</p></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="d i18n"><span lang="en">Aug 2025</span><span lang="ko">2025.08</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">NVIDIA DLI - Fundamentals of Deep Learning</p><p class="s">Certificate of Competency, NVIDIA Deep Learning Institute</p></div>
+                            <div lang="ko"><p class="t">NVIDIA DLI - Fundamentals of Deep Learning</p><p class="s">수료 인증, NVIDIA Deep Learning Institute</p></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="d i18n"><span lang="en">Jun 2025</span><span lang="ko">2025.06</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">ADsP</p><p class="s">Advanced Data Analytics Semi-Professional, Korea Data Agency</p></div>
+                            <div lang="ko"><p class="t">데이터 분석 준전문가 (ADsP)</p><p class="s">한국데이터산업진흥원</p></div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="d i18n"><span lang="en">Apr 2025</span><span lang="ko">2025.04</span></span>
+                        <div class="i18n-block">
+                            <div lang="en"><p class="t">TOEIC 910 / 990</p><p class="s">English proficiency score</p></div>
+                            <div lang="ko"><p class="t">TOEIC 910 / 990</p><p class="s">영어 능력 시험</p></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
 
     <script src="script.js"></script>
 </body>
